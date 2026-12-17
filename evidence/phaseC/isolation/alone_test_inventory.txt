@@ -1,0 +1,11 @@
+# evidence log
+# command   : python -m pytest tests/test_inventory.py -q -p no:cacheprovider
+# timestamp : 2026-12-17T22:43:38+03:00
+# python    : 3.12.10 (C:\Users\ikran\Desktop\bookstore_project\.venv\Scripts\python.exe)
+# platform  : Windows-11-10.0.26300-SP0
+# git branch: main
+# git commit: 9798c96
+# exit code : 0
+#----------------------------------------------------------------------
+..................                                                       [100%]
+18 passed in 0.02s
