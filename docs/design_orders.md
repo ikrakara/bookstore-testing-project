@@ -1,6 +1,6 @@
 # Inventory and Order Lifecycle — Test Design
 
-Owner: Sema Nur Yağcı  
+Owner: Sema Nur Yağçı  
 Oracle: docs/requirements.md and project brief §4 (Authoritative functional requirements).  
 Scope rule: money is integer cents, flags are bool, quantities and prices are int, order IDs and SKUs are str, initial stock is a non-negative int. Other input types are out of scope.
 

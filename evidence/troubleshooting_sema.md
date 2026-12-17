@@ -1,4 +1,4 @@
-﻿# Troubleshooting Log — Sema Nur Yağcı
+# Troubleshooting Log — Sema Nur Yağçı
 
 | Date | Who | Symptom | Cause | Fix |
 |---|---|---|---|---|
