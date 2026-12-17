@@ -1,0 +1,252 @@
+# evidence log
+# command   : python -m pytest -v -rA
+# timestamp : 2026-12-17T22:01:52+03:00
+# python    : 3.12.10 (C:\Users\ikran\Desktop\bookstore_project\.venv\Scripts\python.exe)
+# platform  : Windows-11-10.0.26300-SP0
+# git branch: main
+# git commit: 19794a9
+# exit code : 0
+#----------------------------------------------------------------------
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-8.4.2, pluggy-1.7.0 -- C:\Users\ikran\Desktop\bookstore_project\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\ikran\Desktop\bookstore_project
+configfile: pytest.ini
+testpaths: tests
+plugins: cov-7.1.0
+collecting ... collected 115 items
+
+tests/test_error_messages.py::test_invalid_call_raises_specified_exception[discount_negative] PASSED [  0%]
+tests/test_error_messages.py::test_invalid_call_raises_specified_exception[shipping_negative] PASSED [  1%]
+tests/test_error_messages.py::test_invalid_call_raises_specified_exception[total_negative] PASSED [  2%]
+tests/test_error_messages.py::test_invalid_call_raises_specified_exception[place_duplicate_id] PASSED [  3%]
+tests/test_error_messages.py::test_invalid_call_raises_specified_exception[place_unknown_sku] PASSED [  4%]
+tests/test_error_messages.py::test_invalid_call_raises_specified_exception[place_qty_zero] PASSED [  5%]
+tests/test_error_messages.py::test_invalid_call_raises_specified_exception[place_qty_negative] PASSED [  6%]
+tests/test_error_messages.py::test_invalid_call_raises_specified_exception[place_price_zero] PASSED [  6%]
+tests/test_error_messages.py::test_invalid_call_raises_specified_exception[place_price_negative] PASSED [  7%]
+tests/test_error_messages.py::test_invalid_call_raises_specified_exception[place_out_of_stock] PASSED [  8%]
+tests/test_error_messages.py::test_invalid_call_raises_specified_exception[place_more_than_stock] PASSED [  9%]
+tests/test_error_messages.py::test_invalid_call_raises_specified_exception[ship_unknown_id] PASSED [ 10%]
+tests/test_error_messages.py::test_invalid_call_raises_specified_exception[cancel_unknown_id] PASSED [ 11%]
+tests/test_error_messages.py::test_invalid_call_raises_specified_exception[place_same_id_after_ship] PASSED [ 12%]
+tests/test_error_messages.py::test_invalid_call_raises_specified_exception[place_same_id_after_cancel] PASSED [ 13%]
+tests/test_error_messages.py::test_invalid_call_raises_specified_exception[ship_shipped] PASSED [ 13%]
+tests/test_error_messages.py::test_invalid_call_raises_specified_exception[cancel_shipped] PASSED [ 14%]
+tests/test_error_messages.py::test_invalid_call_raises_specified_exception[ship_cancelled] PASSED [ 15%]
+tests/test_error_messages.py::test_invalid_call_raises_specified_exception[cancel_cancelled] PASSED [ 16%]
+tests/test_inventory.py::test_place_valid_order_decreases_stock_and_sets_placed PASSED [ 17%]
+tests/test_inventory.py::test_place_duplicate_order_id_rejected PASSED   [ 18%]
+tests/test_inventory.py::test_place_unknown_sku_rejected PASSED          [ 19%]
+tests/test_inventory.py::test_place_from_zero_stock_rejected PASSED      [ 20%]
+tests/test_inventory.py::test_place_exact_stock_of_one_accepted PASSED   [ 20%]
+tests/test_inventory.py::test_place_up_to_available_stock_is_accepted[stock5_qty4] PASSED [ 21%]
+tests/test_inventory.py::test_place_up_to_available_stock_is_accepted[stock5_qty5_exact] PASSED [ 22%]
+tests/test_inventory.py::test_place_exceeding_stock_rejected PASSED      [ 23%]
+tests/test_inventory.py::test_place_minimum_valid_quantity_accepted PASSED [ 24%]
+tests/test_inventory.py::test_place_invalid_quantity_rejected[qty_zero] PASSED [ 25%]
+tests/test_inventory.py::test_place_invalid_quantity_rejected[qty_minus_one] PASSED [ 26%]
+tests/test_inventory.py::test_place_minimum_valid_price_accepted PASSED  [ 26%]
+tests/test_inventory.py::test_place_invalid_unit_price_rejected[price_zero] PASSED [ 27%]
+tests/test_inventory.py::test_place_invalid_unit_price_rejected[price_minus_one] PASSED [ 28%]
+tests/test_inventory.py::test_place_stores_expected_total_and_placed_status[ev_o1_standard] PASSED [ 29%]
+tests/test_inventory.py::test_place_stores_expected_total_and_placed_status[ev_o2_premium] PASSED [ 30%]
+tests/test_inventory.py::test_place_stores_expected_total_and_placed_status[ev_o3_coupon] PASSED [ 31%]
+tests/test_inventory.py::test_place_stores_expected_total_and_placed_status[ev_o4_free_shipping] PASSED [ 32%]
+tests/test_lifecycle.py::test_st01_place_unknown_id_enters_placed PASSED [ 33%]
+tests/test_lifecycle.py::test_st02_ship_unknown_id_raises_key_error PASSED [ 33%]
+tests/test_lifecycle.py::test_st03_cancel_unknown_id_raises_key_error PASSED [ 34%]
+tests/test_lifecycle.py::test_st04_place_duplicate_from_placed_rejected PASSED [ 35%]
+tests/test_lifecycle.py::test_st05_ship_placed_transitions_to_shipped PASSED [ 36%]
+tests/test_lifecycle.py::test_st06_cancel_placed_restores_stock PASSED   [ 37%]
+tests/test_lifecycle.py::test_st07_place_duplicate_from_shipped_rejected PASSED [ 38%]
+tests/test_lifecycle.py::test_st08_ship_from_shipped_rejected PASSED     [ 39%]
+tests/test_lifecycle.py::test_st09_cancel_from_shipped_rejected PASSED   [ 40%]
+tests/test_lifecycle.py::test_st10_place_duplicate_from_cancelled_rejected PASSED [ 40%]
+tests/test_lifecycle.py::test_st11_ship_from_cancelled_rejected PASSED   [ 41%]
+tests/test_lifecycle.py::test_st12_cancel_from_cancelled_rejected PASSED [ 42%]
+tests/test_lifecycle.py::test_sq1_double_cancel_restores_stock_once PASSED [ 43%]
+tests/test_lifecycle.py::test_sq2_place_ship_cancel_rejected PASSED      [ 44%]
+tests/test_lifecycle.py::test_sq3_place_cancel_ship_rejected PASSED      [ 45%]
+tests/test_lifecycle.py::test_sq4_two_orders_cancel_one_restores_only_its_qty PASSED [ 46%]
+tests/test_lifecycle.py::test_sq5_place_ship_then_new_order_decreases_stock PASSED [ 46%]
+tests/test_pricing.py::test_negative_subtotal_raises_value_error[discount_plain-minus_1] PASSED [ 47%]
+tests/test_pricing.py::test_negative_subtotal_raises_value_error[discount_plain-minus_500] PASSED [ 48%]
+tests/test_pricing.py::test_negative_subtotal_raises_value_error[discount_premium_coupon-minus_1] PASSED [ 49%]
+tests/test_pricing.py::test_negative_subtotal_raises_value_error[discount_premium_coupon-minus_500] PASSED [ 50%]
+tests/test_pricing.py::test_negative_subtotal_raises_value_error[shipping_plain-minus_1] PASSED [ 51%]
+tests/test_pricing.py::test_negative_subtotal_raises_value_error[shipping_plain-minus_500] PASSED [ 52%]
+tests/test_pricing.py::test_negative_subtotal_raises_value_error[shipping_premium_express-minus_1] PASSED [ 53%]
+tests/test_pricing.py::test_negative_subtotal_raises_value_error[shipping_premium_express-minus_500] PASSED [ 53%]
+tests/test_pricing.py::test_negative_subtotal_raises_value_error[total_plain-minus_1] PASSED [ 54%]
+tests/test_pricing.py::test_negative_subtotal_raises_value_error[total_plain-minus_500] PASSED [ 55%]
+tests/test_pricing.py::test_negative_subtotal_raises_value_error[total_all_flags-minus_1] PASSED [ 56%]
+tests/test_pricing.py::test_negative_subtotal_raises_value_error[total_all_flags-minus_500] PASSED [ 57%]
+tests/test_pricing.py::test_zero_subtotal_is_valid PASSED                [ 58%]
+tests/test_pricing.py::test_premium_discount_boundaries[1_ten] PASSED    [ 59%]
+tests/test_pricing.py::test_premium_discount_boundaries[5000_ten] PASSED [ 60%]
+tests/test_pricing.py::test_premium_discount_boundaries[9999_ten] PASSED [ 60%]
+tests/test_pricing.py::test_premium_discount_boundaries[10000_fifteen_inclusive] PASSED [ 61%]
+tests/test_pricing.py::test_premium_discount_boundaries[10001_fifteen] PASSED [ 62%]
+tests/test_pricing.py::test_premium_discount_boundaries[12000_fifteen] PASSED [ 63%]
+tests/test_pricing.py::test_coupon_discount_ignores_10000_threshold[9999_coupon] PASSED [ 64%]
+tests/test_pricing.py::test_coupon_discount_ignores_10000_threshold[10000_coupon] PASSED [ 65%]
+tests/test_pricing.py::test_coupon_discount_ignores_10000_threshold[9999_no_coupon] PASSED [ 66%]
+tests/test_pricing.py::test_coupon_discount_ignores_10000_threshold[10000_no_coupon] PASSED [ 66%]
+tests/test_pricing.py::test_discount_complete_decision_table[D1_hi_prem_coup] PASSED [ 67%]
+tests/test_pricing.py::test_discount_complete_decision_table[D2_hi_prem] PASSED [ 68%]
+tests/test_pricing.py::test_discount_complete_decision_table[D3_hi_coup] PASSED [ 69%]
+tests/test_pricing.py::test_discount_complete_decision_table[D4_hi_none] PASSED [ 70%]
+tests/test_pricing.py::test_discount_complete_decision_table[D5_lo_prem_coup] PASSED [ 71%]
+tests/test_pricing.py::test_discount_complete_decision_table[D6_lo_prem] PASSED [ 72%]
+tests/test_pricing.py::test_discount_complete_decision_table[D7_lo_coup] PASSED [ 73%]
+tests/test_pricing.py::test_discount_complete_decision_table[D8_lo_none] PASSED [ 73%]
+tests/test_pricing.py::test_shipping_boundaries[14999_standard] PASSED   [ 74%]
+tests/test_pricing.py::test_shipping_boundaries[15000_free_inclusive] PASSED [ 75%]
+tests/test_pricing.py::test_shipping_boundaries[15001_free] PASSED       [ 76%]
+tests/test_pricing.py::test_shipping_boundaries[14999_express] PASSED    [ 77%]
+tests/test_pricing.py::test_shipping_boundaries[15000_express_free] PASSED [ 78%]
+tests/test_pricing.py::test_shipping_boundaries[14999_premium] PASSED    [ 79%]
+tests/test_pricing.py::test_shipping_boundaries[15000_premium_free] PASSED [ 80%]
+tests/test_pricing.py::test_shipping_boundaries[20000_free] PASSED       [ 80%]
+tests/test_pricing.py::test_shipping_complete_decision_table[S1_hi_prem_exp] PASSED [ 81%]
+tests/test_pricing.py::test_shipping_complete_decision_table[S2_hi_prem] PASSED [ 82%]
+tests/test_pricing.py::test_shipping_complete_decision_table[S3_hi_exp] PASSED [ 83%]
+tests/test_pricing.py::test_shipping_complete_decision_table[S4_hi_none] PASSED [ 84%]
+tests/test_pricing.py::test_shipping_complete_decision_table[S5_lo_prem_exp] PASSED [ 85%]
+tests/test_pricing.py::test_shipping_complete_decision_table[S6_lo_prem] PASSED [ 86%]
+tests/test_pricing.py::test_shipping_complete_decision_table[S7_lo_exp] PASSED [ 86%]
+tests/test_pricing.py::test_shipping_complete_decision_table[S8_lo_none] PASSED [ 87%]
+tests/test_pricing.py::test_order_total_expected_values[EV1_zero] PASSED [ 88%]
+tests/test_pricing.py::test_order_total_expected_values[EV2_zero_premium] PASSED [ 89%]
+tests/test_pricing.py::test_order_total_expected_values[EV3_floor_9999] PASSED [ 90%]
+tests/test_pricing.py::test_order_total_expected_values[EV4_floor_10001] PASSED [ 91%]
+tests/test_pricing.py::test_order_total_expected_values[EV5_floor_10003] PASSED [ 92%]
+tests/test_pricing.py::test_order_total_expected_values[EV6_floor_coupon] PASSED [ 93%]
+tests/test_pricing.py::test_order_total_expected_values[EV7_orig_subtotal_premium] PASSED [ 93%]
+tests/test_pricing.py::test_order_total_expected_values[EV8_orig_subtotal_coupon] PASSED [ 94%]
+tests/test_pricing.py::test_order_total_expected_values[EV9_express] PASSED [ 95%]
+tests/test_pricing.py::test_order_total_expected_values[EV10_premium_express] PASSED [ 96%]
+tests/test_pricing.py::test_order_total_expected_values[EV11_no_stacking] PASSED [ 97%]
+tests/test_pricing.py::test_order_total_expected_values[EV12_free_express] PASSED [ 98%]
+tests/test_starter.py::test_standard_shipping PASSED                     [ 99%]
+tests/test_starter.py::test_order_reduces_stock PASSED                   [100%]
+
+=================================== PASSES ====================================
+=========================== short test summary info ===========================
+PASSED tests/test_error_messages.py::test_invalid_call_raises_specified_exception[discount_negative]
+PASSED tests/test_error_messages.py::test_invalid_call_raises_specified_exception[shipping_negative]
+PASSED tests/test_error_messages.py::test_invalid_call_raises_specified_exception[total_negative]
+PASSED tests/test_error_messages.py::test_invalid_call_raises_specified_exception[place_duplicate_id]
+PASSED tests/test_error_messages.py::test_invalid_call_raises_specified_exception[place_unknown_sku]
+PASSED tests/test_error_messages.py::test_invalid_call_raises_specified_exception[place_qty_zero]
+PASSED tests/test_error_messages.py::test_invalid_call_raises_specified_exception[place_qty_negative]
+PASSED tests/test_error_messages.py::test_invalid_call_raises_specified_exception[place_price_zero]
+PASSED tests/test_error_messages.py::test_invalid_call_raises_specified_exception[place_price_negative]
+PASSED tests/test_error_messages.py::test_invalid_call_raises_specified_exception[place_out_of_stock]
+PASSED tests/test_error_messages.py::test_invalid_call_raises_specified_exception[place_more_than_stock]
+PASSED tests/test_error_messages.py::test_invalid_call_raises_specified_exception[ship_unknown_id]
+PASSED tests/test_error_messages.py::test_invalid_call_raises_specified_exception[cancel_unknown_id]
+PASSED tests/test_error_messages.py::test_invalid_call_raises_specified_exception[place_same_id_after_ship]
+PASSED tests/test_error_messages.py::test_invalid_call_raises_specified_exception[place_same_id_after_cancel]
+PASSED tests/test_error_messages.py::test_invalid_call_raises_specified_exception[ship_shipped]
+PASSED tests/test_error_messages.py::test_invalid_call_raises_specified_exception[cancel_shipped]
+PASSED tests/test_error_messages.py::test_invalid_call_raises_specified_exception[ship_cancelled]
+PASSED tests/test_error_messages.py::test_invalid_call_raises_specified_exception[cancel_cancelled]
+PASSED tests/test_inventory.py::test_place_valid_order_decreases_stock_and_sets_placed
+PASSED tests/test_inventory.py::test_place_duplicate_order_id_rejected
+PASSED tests/test_inventory.py::test_place_unknown_sku_rejected
+PASSED tests/test_inventory.py::test_place_from_zero_stock_rejected
+PASSED tests/test_inventory.py::test_place_exact_stock_of_one_accepted
+PASSED tests/test_inventory.py::test_place_up_to_available_stock_is_accepted[stock5_qty4]
+PASSED tests/test_inventory.py::test_place_up_to_available_stock_is_accepted[stock5_qty5_exact]
+PASSED tests/test_inventory.py::test_place_exceeding_stock_rejected
+PASSED tests/test_inventory.py::test_place_minimum_valid_quantity_accepted
+PASSED tests/test_inventory.py::test_place_invalid_quantity_rejected[qty_zero]
+PASSED tests/test_inventory.py::test_place_invalid_quantity_rejected[qty_minus_one]
+PASSED tests/test_inventory.py::test_place_minimum_valid_price_accepted
+PASSED tests/test_inventory.py::test_place_invalid_unit_price_rejected[price_zero]
+PASSED tests/test_inventory.py::test_place_invalid_unit_price_rejected[price_minus_one]
+PASSED tests/test_inventory.py::test_place_stores_expected_total_and_placed_status[ev_o1_standard]
+PASSED tests/test_inventory.py::test_place_stores_expected_total_and_placed_status[ev_o2_premium]
+PASSED tests/test_inventory.py::test_place_stores_expected_total_and_placed_status[ev_o3_coupon]
+PASSED tests/test_inventory.py::test_place_stores_expected_total_and_placed_status[ev_o4_free_shipping]
+PASSED tests/test_lifecycle.py::test_st01_place_unknown_id_enters_placed
+PASSED tests/test_lifecycle.py::test_st02_ship_unknown_id_raises_key_error
+PASSED tests/test_lifecycle.py::test_st03_cancel_unknown_id_raises_key_error
+PASSED tests/test_lifecycle.py::test_st04_place_duplicate_from_placed_rejected
+PASSED tests/test_lifecycle.py::test_st05_ship_placed_transitions_to_shipped
+PASSED tests/test_lifecycle.py::test_st06_cancel_placed_restores_stock
+PASSED tests/test_lifecycle.py::test_st07_place_duplicate_from_shipped_rejected
+PASSED tests/test_lifecycle.py::test_st08_ship_from_shipped_rejected
+PASSED tests/test_lifecycle.py::test_st09_cancel_from_shipped_rejected
+PASSED tests/test_lifecycle.py::test_st10_place_duplicate_from_cancelled_rejected
+PASSED tests/test_lifecycle.py::test_st11_ship_from_cancelled_rejected
+PASSED tests/test_lifecycle.py::test_st12_cancel_from_cancelled_rejected
+PASSED tests/test_lifecycle.py::test_sq1_double_cancel_restores_stock_once
+PASSED tests/test_lifecycle.py::test_sq2_place_ship_cancel_rejected
+PASSED tests/test_lifecycle.py::test_sq3_place_cancel_ship_rejected
+PASSED tests/test_lifecycle.py::test_sq4_two_orders_cancel_one_restores_only_its_qty
+PASSED tests/test_lifecycle.py::test_sq5_place_ship_then_new_order_decreases_stock
+PASSED tests/test_pricing.py::test_negative_subtotal_raises_value_error[discount_plain-minus_1]
+PASSED tests/test_pricing.py::test_negative_subtotal_raises_value_error[discount_plain-minus_500]
+PASSED tests/test_pricing.py::test_negative_subtotal_raises_value_error[discount_premium_coupon-minus_1]
+PASSED tests/test_pricing.py::test_negative_subtotal_raises_value_error[discount_premium_coupon-minus_500]
+PASSED tests/test_pricing.py::test_negative_subtotal_raises_value_error[shipping_plain-minus_1]
+PASSED tests/test_pricing.py::test_negative_subtotal_raises_value_error[shipping_plain-minus_500]
+PASSED tests/test_pricing.py::test_negative_subtotal_raises_value_error[shipping_premium_express-minus_1]
+PASSED tests/test_pricing.py::test_negative_subtotal_raises_value_error[shipping_premium_express-minus_500]
+PASSED tests/test_pricing.py::test_negative_subtotal_raises_value_error[total_plain-minus_1]
+PASSED tests/test_pricing.py::test_negative_subtotal_raises_value_error[total_plain-minus_500]
+PASSED tests/test_pricing.py::test_negative_subtotal_raises_value_error[total_all_flags-minus_1]
+PASSED tests/test_pricing.py::test_negative_subtotal_raises_value_error[total_all_flags-minus_500]
+PASSED tests/test_pricing.py::test_zero_subtotal_is_valid
+PASSED tests/test_pricing.py::test_premium_discount_boundaries[1_ten]
+PASSED tests/test_pricing.py::test_premium_discount_boundaries[5000_ten]
+PASSED tests/test_pricing.py::test_premium_discount_boundaries[9999_ten]
+PASSED tests/test_pricing.py::test_premium_discount_boundaries[10000_fifteen_inclusive]
+PASSED tests/test_pricing.py::test_premium_discount_boundaries[10001_fifteen]
+PASSED tests/test_pricing.py::test_premium_discount_boundaries[12000_fifteen]
+PASSED tests/test_pricing.py::test_coupon_discount_ignores_10000_threshold[9999_coupon]
+PASSED tests/test_pricing.py::test_coupon_discount_ignores_10000_threshold[10000_coupon]
+PASSED tests/test_pricing.py::test_coupon_discount_ignores_10000_threshold[9999_no_coupon]
+PASSED tests/test_pricing.py::test_coupon_discount_ignores_10000_threshold[10000_no_coupon]
+PASSED tests/test_pricing.py::test_discount_complete_decision_table[D1_hi_prem_coup]
+PASSED tests/test_pricing.py::test_discount_complete_decision_table[D2_hi_prem]
+PASSED tests/test_pricing.py::test_discount_complete_decision_table[D3_hi_coup]
+PASSED tests/test_pricing.py::test_discount_complete_decision_table[D4_hi_none]
+PASSED tests/test_pricing.py::test_discount_complete_decision_table[D5_lo_prem_coup]
+PASSED tests/test_pricing.py::test_discount_complete_decision_table[D6_lo_prem]
+PASSED tests/test_pricing.py::test_discount_complete_decision_table[D7_lo_coup]
+PASSED tests/test_pricing.py::test_discount_complete_decision_table[D8_lo_none]
+PASSED tests/test_pricing.py::test_shipping_boundaries[14999_standard]
+PASSED tests/test_pricing.py::test_shipping_boundaries[15000_free_inclusive]
+PASSED tests/test_pricing.py::test_shipping_boundaries[15001_free]
+PASSED tests/test_pricing.py::test_shipping_boundaries[14999_express]
+PASSED tests/test_pricing.py::test_shipping_boundaries[15000_express_free]
+PASSED tests/test_pricing.py::test_shipping_boundaries[14999_premium]
+PASSED tests/test_pricing.py::test_shipping_boundaries[15000_premium_free]
+PASSED tests/test_pricing.py::test_shipping_boundaries[20000_free]
+PASSED tests/test_pricing.py::test_shipping_complete_decision_table[S1_hi_prem_exp]
+PASSED tests/test_pricing.py::test_shipping_complete_decision_table[S2_hi_prem]
+PASSED tests/test_pricing.py::test_shipping_complete_decision_table[S3_hi_exp]
+PASSED tests/test_pricing.py::test_shipping_complete_decision_table[S4_hi_none]
+PASSED tests/test_pricing.py::test_shipping_complete_decision_table[S5_lo_prem_exp]
+PASSED tests/test_pricing.py::test_shipping_complete_decision_table[S6_lo_prem]
+PASSED tests/test_pricing.py::test_shipping_complete_decision_table[S7_lo_exp]
+PASSED tests/test_pricing.py::test_shipping_complete_decision_table[S8_lo_none]
+PASSED tests/test_pricing.py::test_order_total_expected_values[EV1_zero]
+PASSED tests/test_pricing.py::test_order_total_expected_values[EV2_zero_premium]
+PASSED tests/test_pricing.py::test_order_total_expected_values[EV3_floor_9999]
+PASSED tests/test_pricing.py::test_order_total_expected_values[EV4_floor_10001]
+PASSED tests/test_pricing.py::test_order_total_expected_values[EV5_floor_10003]
+PASSED tests/test_pricing.py::test_order_total_expected_values[EV6_floor_coupon]
+PASSED tests/test_pricing.py::test_order_total_expected_values[EV7_orig_subtotal_premium]
+PASSED tests/test_pricing.py::test_order_total_expected_values[EV8_orig_subtotal_coupon]
+PASSED tests/test_pricing.py::test_order_total_expected_values[EV9_express]
+PASSED tests/test_pricing.py::test_order_total_expected_values[EV10_premium_express]
+PASSED tests/test_pricing.py::test_order_total_expected_values[EV11_no_stacking]
+PASSED tests/test_pricing.py::test_order_total_expected_values[EV12_free_express]
+PASSED tests/test_starter.py::test_standard_shipping
+PASSED tests/test_starter.py::test_order_reduces_stock
+============================= 115 passed in 0.20s =============================

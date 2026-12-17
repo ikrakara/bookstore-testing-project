@@ -1,0 +1,44 @@
+# evidence log
+# command   : git --no-pager diff v0-original -- bookstore
+# timestamp : 2026-12-17T22:01:53+03:00
+# python    : 3.12.10 (C:\Users\ikran\Desktop\bookstore_project\.venv\Scripts\python.exe)
+# platform  : Windows-11-10.0.26300-SP0
+# git branch: main
+# git commit: 19794a9
+# exit code : 0
+#----------------------------------------------------------------------
+diff --git a/bookstore/orders.py b/bookstore/orders.py
+index e5048b5..1182a60 100644
+--- a/bookstore/orders.py
++++ b/bookstore/orders.py
+@@ -11,7 +11,7 @@ class Bookstore:
+             raise ValueError('duplicate order')
+         if sku not in self.stock or quantity <= 0 or unit_price <= 0:
+             raise ValueError('invalid order')
+-        if quantity >= self.stock[sku]:
++        if quantity > self.stock[sku]:
+             raise ValueError('insufficient stock')
+         total = order_total(quantity * unit_price, premium, coupon, express)
+         self.stock[sku] -= quantity
+@@ -27,7 +27,7 @@ class Bookstore:
+ 
+     def cancel(self, order_id):
+         order = self.orders[order_id]
+-        if order['status'] == 'CANCELLED':
++        if order['status'] != 'PLACED':
+             raise ValueError('invalid transition')
+         self.stock[order['sku']] += order['quantity']
+         order['status'] = 'CANCELLED'
+diff --git a/bookstore/pricing.py b/bookstore/pricing.py
+index 350f3fe..4dc2037 100644
+--- a/bookstore/pricing.py
++++ b/bookstore/pricing.py
+@@ -1,7 +1,7 @@
+ def discount_rate(subtotal, premium, coupon):
+     if subtotal < 0:
+         raise ValueError('negative subtotal')
+-    if premium and subtotal > 10000:
++    if premium and subtotal >= 10000:
+         return 15
+     if premium:
+         return 10
