@@ -60,7 +60,7 @@ Requires a Git working copy (the tool uses `git diff` to verify that every mutan
 Then, on the corrected code with all tests passing:
 
     python mutation/run_mutation.py --round 1
-    python mutation/run_mutation.py --round 2 --mutants [[round-2 mutant files]]
+    python mutation/run_mutation.py --round 2      # after the equivalence arguments are in mutation/equivalent.json
 
 - Mutant definitions: `mutation/mutants_pricing.json`, `mutation/mutants_orders.json`
 - Equivalence arguments: `mutation/equivalent.json`

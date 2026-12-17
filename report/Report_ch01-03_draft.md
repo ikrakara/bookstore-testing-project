@@ -20,7 +20,7 @@ Figures and numbers below come from the team's own runs (evidence/phase0/, evide
 
 ## Abstract
 
-[[Write last, after all chapters are complete: 150–200 words covering the goal, the techniques used (equivalence partitioning, boundary value analysis, decision tables, state-transition testing), the number of tests, the defects found and fixed, the statement/branch coverage before and after, the mutation scores of the starter and expanded suites, the CI evidence and the flaky-test result.]]
+This report describes the systematic testing of a small Python online-bookstore application consisting of a pricing module (discounts, shipping fees, order totals) and an order-management module (stock, order placement, shipping and cancellation). The two supplied starter tests executed 60.0 % of the statements and 42.3 % of the branch outcomes. From 28 explicitly numbered requirements, the team derived 102 test-design items using equivalence partitioning, boundary value analysis, complete and reduced decision tables, a 12-cell state-transition table, operation sequences and hand-computed expected values, and implemented them as 115 traceable pytest cases. Run against the original code, six cases failed; they were traced to three defects (an off-by-one premium-discount threshold, an off-by-one stock check and a missing state check in order cancellation), each corrected with a one-line change in its own tagged commit. The final suite reaches 100 % statement and 100 % branch coverage. In a mutation experiment with 28 single-change mutants, the expanded suite killed all 25 non-equivalent mutants (score 100 %, starter suite 12.0 %); the three survivors were shown to be equivalent. A GitHub Actions experiment (green, injected fault, revert) and an order-dependent flaky-test demonstration (7/12 shuffled runs passing before the repair, 12/12 after) complete the work. The central finding is that the defects were found by on-boundary and invalid-state tests, not by coverage.
 
 ---
 
@@ -164,7 +164,7 @@ Rules that kept the two branches conflict-free:
 3. there is no shared `conftest.py`, so each test file defines its own fixtures (which also keeps the tests independent);
 4. files are staged by name, never with `git add -A`, and `git diff --name-only origin/main...HEAD` is checked before every push.
 
-Integration at the end of Phase A: Sema's branch was merged into İkranur's branch locally first. The combined suite was then collected and the traceability matrix generated, and only after that were both pull requests merged into `main`. [[Confirm and add the merge commit hashes.]]
+Integration at the end of Phase A: both branches were merged into `main` through pull requests #1 (merge commit `a7b7f02`) and #2 (`abe7476`, tagged `phaseA-complete`). The combined suite was then collected (115 cases) and the traceability matrix generated on `main`. Later work followed the same pattern: pull request #3 (D1 fix), #4 (D5 and D6 fixes), #5 and #6 (tools, report drafts, a name correction), the mutant and flaky-demo branch, and #8 (equivalence argument).
 
 ### 2.4 Use of AI assistance
 
@@ -203,15 +203,16 @@ Every command whose output is used as evidence was run through a small wrapper, 
 ```
 # evidence log
 # command   : python -m pytest -v
-# timestamp : [[copy from the file]]
-# python    : 3.12.10 (C:\Users\...\.venv\Scripts\python.exe)
-# platform  : Windows-11-...
+# timestamp : 2026-12-17T18:48:32+03:00
+# python    : 3.12.10 (C:\Users\ikran\Desktop\bookstore_project\.venv\Scripts\python.exe)
+# platform  : Windows-11-10.0.26300-SP0
 # git branch: main
 # git commit: 59d503c
 # exit code : 0
+#----------------------------------------------------------------------
 ```
 
-[[Copy the real header from the file.]]
+*Listing 3.1 — Header of the baseline evidence file, as written by `tools/log_run.py`.*
 
 ### 3.3 Baseline test results
 
@@ -255,7 +256,7 @@ The brief requires statement and branch coverage to be calculated **separately**
 | Branch coverage | `branches-covered / branches-valid` (branch outcomes; each two-way decision has two) | 11 / 26 = **42.3 %** |
 | Combined ("Cover" column) | (covered statements + covered branch outcomes) / (statements + branch outcomes) | (30 + 11) / (50 + 26) = 41 / 76 = **53.9 % ≈ 54 %** |
 
-*Table 3.1 — Baseline coverage metrics. [[Verify the four attribute values in your own XML file before submission.]]*
+*Table 3.1 — Baseline coverage metrics. Source: first line of `02_baseline_coverage_xml.xml`: `lines-valid="50" lines-covered="30" line-rate="0.6" branches-valid="26" branches-covered="11" branch-rate="0.4231"`.*
 
 Missed code at baseline, per module:
 

@@ -151,6 +151,6 @@ Three observations from the later phases support the validity of the tests:
 
 - **They fail where the requirements and the code disagree, and only there.** Against the original code exactly 6 of 115 cases failed (Chapter 6), each on a boundary or a state-transition cell that the design had singled out (subtotal = 10,000; quantity = stock; cancel after ship). No test failed for a reason unrelated to a defect.
 - **They pass after the minimal corrections.** Each defect was fixed by a one-line change, and the reproducing tests turned green without any change to a test (Chapter 6).
-- **They detect injected faults.** In the mutation experiment the expanded suite killed [[N]] of [[M]] non-equivalent mutants, compared with [[n]] for the starter suite (Chapter 8).
+- **They detect injected faults.** In the mutation experiment the expanded suite killed all 25 non-equivalent mutants (100 %), compared with 3 of 25 (12.0 %) for the starter suite (Chapter 8).
 
-The same result (6 failed, 109 passed on the original code) was obtained on Windows (Python 3.12.10) and on the Linux CI runner (Python 3.12.16), which shows that the tests do not depend on the platform.
+The tests also do not depend on the platform or on their order: the final suite gives the same result (115 passed) on Windows (Python 3.12.10) and on the Linux CI runner (Python 3.12.16), in ten random orders, and with each file run on its own (Chapters 9 and 10).
