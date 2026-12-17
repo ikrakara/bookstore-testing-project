@@ -39,8 +39,8 @@ Four measurements isolate the two things that changed during the project, the co
 |---|---|---|---|---|---|---|
 | C1 | 30 / 50 | **60.0 %** | 11 / 26 | **42.3 %** | 41 / 76 = 53.9 % | 0 |
 | C1′ | 50 / 50 | **100.0 %** | 26 / 26 | **100.0 %** | 76 / 76 = 100 % | 6 |
-| C2 | [[ ]] / 50 | **[[ ]]** | [[ ]] / 26 | **[[ ]]** | [[ ]] | 0 |
-| C3 | [[ ]] / 50 | **[[ ]]** | [[ ]] / 26 | **[[ ]]** | [[ ]] | 0 |
+| C2 | 30 / 50 | **60.0 %** | 11 / 26 | **42.3 %** | 41 / 76 = 53.9 % | 0 |
+| C3 | 50 / 50 | **100.0 %** | 26 / 26 | **100.0 %** | 76 / 76 = 100 % | 0 |
 
 *Table 7.2 — Statement and branch coverage, calculated separately from `coverage.xml`.*
 
@@ -50,8 +50,8 @@ Per module (terminal report):
 |---|---|---|
 | C1 | 12 missed / 3 partial (49 %) | 8 missed / 8 partial (59 %) |
 | C1′ | 0 / 0 (100 %) | 0 / 0 (100 %) |
-| C2 | [[ ]] | [[ ]] |
-| C3 | [[ ]] | [[ ]] |
+| C2 | 12 missed / 3 partial (49 %) | 8 missed / 8 partial (59 %) |
+| C3 | 0 / 0 (100 %) | 0 / 0 (100 %) |
 
 *Table 7.3 — Coverage per module.*
 
@@ -77,11 +77,11 @@ Note that the targeted tests were not written to raise coverage: they come from 
 
 ### 7.4 Remaining gaps
 
-[[After C3: "None: the expanded suite executes all 50 statements and all 26 branch outcomes of the corrected code." — or list any remaining line/branch and explain why it is unreachable or out of scope.]]
+None. On the corrected code (C3) the expanded suite executes all 50 statements and all 26 branch outcomes (`lines-covered="50"`, `branches-covered="26"` in `C3_full_coverage_xml.xml`), and the `Missing` column of the terminal report is empty for both modules. No line had to be excluded with `# pragma: no cover`, and no test was added only to reach a line.
 
 ### 7.5 Interpretation: what coverage does and does not tell
 
-1. **Coverage rose from 60.0 % / 42.3 % to 100 % / 100 %.** All of the increase comes from the tests: C1 → C1′ changes only the test suite, and C2 → C3 [[confirm]] shows the same jump on the corrected code. The three one-line corrections do not change which lines exist, so the code changes alone barely affect coverage (C1 vs C2 [[confirm]]).
+1. **Coverage rose from 60.0 % / 42.3 % to 100 % / 100 %.** All of the increase comes from the tests: C1 → C1′ changes only the test suite, and C2 → C3 shows exactly the same jump on the corrected code. The three one-line corrections do not change which lines exist, so the code changes alone barely affect coverage (C1 and C2 are identical: 30/50 statements, 11/26 branch outcomes, and the same missed lines 11, 13, 15, 23–26, 29–33 in `orders.py` and 3, 5, 7, 9, 15, 17, 19, 21 in `pricing.py`).
 2. **100 % coverage with six failing tests (C1′).** On the original code every statement and every branch outcome was executed, and three defects were still present. Coverage measures what the tests *execute*, not what they *check*. The defects were found only because specific inputs (subtotal = 10,000; quantity = stock; cancel after ship) were combined with assertions against the oracle.
 3. **Branch coverage is the stricter metric, but it is not enough either.** At baseline it was 17.7 percentage points below statement coverage, because the starter tests run each decision in one direction only. Even 100 % branch coverage does not require the *boundary* value of a condition: `subtotal >= 10000` is fully covered by 5,000 and 12,000, neither of which can tell `>=` from `>`. D1 and D5 are exactly such defects.
 4. **The combined figure hides the difference.** The terminal's 54 % at baseline lies between the two real metrics (60.0 % and 42.3 %) and describes neither, which is why the brief asks for them separately.

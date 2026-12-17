@@ -1,7 +1,6 @@
 <!--
 DRAFT — Chapter 6 (defect discovery, reproduction and correction).
 Sources: evidence/phaseB/10_expanded_vs_original.txt, evidence/phaseB/failure_analysis.md, docs/defects/D1.md, D5.md, D6.md, evidence/phaseB/pricing|orders/after_fix_*.txt.
-Fill [[...]] after Sema's fixes are merged.
 -->
 
 ## 6. Defect discovery, reproduction and correction (Phase B)
@@ -101,15 +100,42 @@ The complete cards, with detection notes, are in Appendix C and `docs/defects/`.
 |---|---|---|---|---|
 | Original code | `phaseA-complete` | — | 6 failed, 109 passed | `evidence/phaseB/10_expanded_vs_original.txt` |
 | Fix D1 | `30b8bff` / `fix-D1` | `pricing.py` line 4: `>` → `>=` | 5 failed, 110 passed | `evidence/phaseB/pricing/after_fix_D1.txt` |
-| Fix D5 | [[hash]] / `fix-D5` | `orders.py` line 14: `>=` → `>` | [[3 failed, 112 passed]] | `evidence/phaseB/orders/after_fix_D5.txt` |
-| Fix D6 | [[hash]] / `fix-D6` | `orders.py` line 30: `== 'CANCELLED'` → `!= 'PLACED'` | [[115 passed]] | `evidence/phaseB/orders/after_fix_D6.txt` |
+| Fix D5 | `620b2ba` / `fix-D5` | `orders.py` line 14: `>=` → `>` | 3 failed, 112 passed | `evidence/phaseB/orders/after_fix_D5.txt` |
+| Fix D6 | `e45d298` / `fix-D6` | `orders.py` line 30: `== 'CANCELLED'` → `!= 'PLACED'` | 115 passed | `evidence/phaseB/orders/after_fix_D6.txt` |
 
 *Table 6.4 — Correction history. Each fix commit contains exactly the one-line code change, the defect card and the evidence of the run after the fix.*
 
 Two properties of this history are worth stating explicitly:
 
 - **Each fix turned exactly its own reproducing tests from red to green, and no test from green to red.** After D1 the number of failures dropped from 6 to 5, and the remaining five were precisely the orders tests of D5 and D6. This shows both that the fixes have no side effects and that the defects are independent of each other.
-- **The original code remains accessible.** Tag `v0-original` points to the unmodified starter; `git diff v0-original -- bookstore` shows exactly the three corrected lines. [[Paste the output of this command as Listing 6.1.]]
+- **The original code remains accessible.** Tag `v0-original` points to the unmodified starter; `git diff v0-original -- bookstore` shows exactly the three corrected lines (Listing 6.1, saved as `evidence/phaseB/21_diff_vs_original.txt`). The two orders fixes were merged into `main` by pull request #4 (merge commit `19794a9`).
+
+```diff
+diff --git a/bookstore/orders.py b/bookstore/orders.py
+@@ -11,7 +11,7 @@ class Bookstore:
+             raise ValueError('duplicate order')
+         if sku not in self.stock or quantity <= 0 or unit_price <= 0:
+             raise ValueError('invalid order')
+-        if quantity >= self.stock[sku]:
++        if quantity > self.stock[sku]:
+             raise ValueError('insufficient stock')
+@@ -27,7 +27,7 @@ class Bookstore:
+     def cancel(self, order_id):
+         order = self.orders[order_id]
+-        if order['status'] == 'CANCELLED':
++        if order['status'] != 'PLACED':
+             raise ValueError('invalid transition')
+diff --git a/bookstore/pricing.py b/bookstore/pricing.py
+@@ -1,7 +1,7 @@
+ def discount_rate(subtotal, premium, coupon):
+     if subtotal < 0:
+         raise ValueError('negative subtotal')
+-    if premium and subtotal > 10000:
++    if premium and subtotal >= 10000:
+         return 15
+```
+
+*Listing 6.1 — `git diff v0-original -- bookstore` on the final code (shortened context; full output in the evidence file). After the three fixes the complete suite reports 115 passed (`evidence/phaseB/20_corrected_full_suite.txt`).*
 
 ### 6.6 Which tests found the defects — and which could not
 
