@@ -3,7 +3,7 @@
     "id": "M19",
     "file": "bookstore/orders.py",
     "line": 12,
-    "operator": "ROR",
+    "operator": "relational",
     "original": "quantity <= 0",
     "mutated": "quantity < 0"
   },
@@ -11,7 +11,7 @@
     "id": "M20",
     "file": "bookstore/orders.py",
     "line": 12,
-    "operator": "ROR",
+    "operator": "relational",
     "original": "unit_price <= 0",
     "mutated": "unit_price < 0"
   },
@@ -19,7 +19,7 @@
     "id": "M21",
     "file": "bookstore/orders.py",
     "line": 14,
-    "operator": "ROR",
+    "operator": "relational",
     "original": "quantity > self.stock[sku]",
     "mutated": "quantity >= self.stock[sku]"
   },
@@ -27,7 +27,7 @@
     "id": "M22",
     "file": "bookstore/orders.py",
     "line": 17,
-    "operator": "AOR",
+    "operator": "arithmetic",
     "original": "self.stock[sku] -= quantity",
     "mutated": "self.stock[sku] += quantity"
   },
@@ -35,7 +35,7 @@
     "id": "M23",
     "file": "bookstore/orders.py",
     "line": 24,
-    "operator": "ROR",
+    "operator": "relational",
     "original": "order['status'] != 'PLACED'",
     "mutated": "order['status'] == 'PLACED'"
   },
@@ -43,7 +43,7 @@
     "id": "M24",
     "file": "bookstore/orders.py",
     "line": 30,
-    "operator": "ROR",
+    "operator": "relational",
     "original": "order['status'] != 'PLACED'",
     "mutated": "order['status'] == 'PLACED'"
   },
@@ -51,8 +51,32 @@
     "id": "M25",
     "file": "bookstore/orders.py",
     "line": 32,
-    "operator": "AOR",
+    "operator": "arithmetic",
     "original": "self.stock[order['sku']] += order['quantity']",
     "mutated": "self.stock[order['sku']] -= order['quantity']"
+  },
+  {
+    "id": "M26",
+    "file": "bookstore/orders.py",
+    "line": 12,
+    "operator": "boolean",
+    "original": "stock or quantity",
+    "mutated": "stock and quantity"
+  },
+  {
+    "id": "M27",
+    "file": "bookstore/orders.py",
+    "line": 33,
+    "operator": "constant",
+    "original": "'CANCELLED'",
+    "mutated": "'SHIPPED'"
+  },
+  {
+    "id": "M28",
+    "file": "bookstore/orders.py",
+    "line": 12,
+    "operator": "relational",
+    "original": "quantity <= 0",
+    "mutated": "quantity < 1"
   }
 ]
