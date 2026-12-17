@@ -1,0 +1,169 @@
+# evidence log
+# command   : python -m pytest --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml
+# timestamp : 2026-12-17T21:15:04+03:00
+# python    : 3.12.10 (C:\Users\ikran\Desktop\bookstore_project\.venv\Scripts\python.exe)
+# platform  : Windows-11-10.0.26300-SP0
+# git branch: main
+# git commit: abe7476
+# exit code : 1
+#----------------------------------------------------------------------
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-8.4.2, pluggy-1.7.0
+rootdir: C:\Users\ikran\Desktop\bookstore_project
+configfile: pytest.ini
+testpaths: tests
+plugins: cov-7.1.0
+collected 115 items
+
+tests\test_error_messages.py ................F..                         [ 16%]
+tests\test_inventory.py ....F.F...........                               [ 32%]
+tests\test_lifecycle.py ........F....F...                                [ 46%]
+tests\test_pricing.py ................F................................. [ 90%]
+.........                                                                [ 98%]
+tests\test_starter.py ..                                                 [100%]
+
+================================== FAILURES ===================================
+________ test_invalid_call_raises_specified_exception[cancel_shipped] _________
+
+setup = <function shipped at 0x000001AF5CFC7100>
+action = <function <lambda> at 0x000001AF5D0280E0>
+expected = <class 'ValueError'>
+
+    @pytest.mark.req("PR-01", "ORD-01", "ORD-02", "ORD-03", "ORD-04", "ORD-05", "LC-01", "LC-04", "LC-05")
+    @pytest.mark.design("EP-P1", "BV-P1", "ST-02", "ST-03", "ST-04", "ST-07", "ST-08", "ST-09",
+                        "ST-10", "ST-11", "ST-12", "EP-O4", "BV-O1", "BV-O5", "BV-O7", "BV-O8",
+                        "BV-O10", "BV-O11")
+    @pytest.mark.parametrize("setup, action, expected", [c[1:] for c in CASES], ids=[c[0] for c in CASES])
+    def test_invalid_call_raises_specified_exception(setup, action, expected):
+        shop = setup()
+>       with pytest.raises(expected) as info:
+             ^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests\test_error_messages.py:69: Failed
+___________________ test_place_exact_stock_of_one_accepted ____________________
+
+shop = <bookstore.orders.Bookstore object at 0x000001AF5D08ED20>
+
+    @pytest.mark.req("ORD-05", "ORD-07")
+    @pytest.mark.design("BV-O2")
+    def test_place_exact_stock_of_one_accepted(shop):
+>       shop.place("O1", "B", 1, 100)
+
+tests\test_inventory.py:56: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <bookstore.orders.Bookstore object at 0x000001AF5D08ED20>
+order_id = 'O1', sku = 'B', quantity = 1, unit_price = 100, premium = False
+coupon = False, express = False
+
+    def place(self, order_id, sku, quantity, unit_price, premium=False,
+              coupon=False, express=False):
+        if order_id in self.orders:
+            raise ValueError('duplicate order')
+        if sku not in self.stock or quantity <= 0 or unit_price <= 0:
+            raise ValueError('invalid order')
+        if quantity >= self.stock[sku]:
+>           raise ValueError('insufficient stock')
+E           ValueError: insufficient stock
+
+bookstore\orders.py:15: ValueError
+_______ test_place_up_to_available_stock_is_accepted[stock5_qty5_exact] _______
+
+shop = <bookstore.orders.Bookstore object at 0x000001AF5D08DD30>, qty = 5
+expected_stock = 0
+
+    @pytest.mark.req("ORD-05", "ORD-07")
+    @pytest.mark.design("BV-O3", "BV-O4")
+    @pytest.mark.parametrize(
+        "qty, expected_stock",
+        [(4, 1), (5, 0)],
+        ids=["stock5_qty4", "stock5_qty5_exact"],
+    )
+    def test_place_up_to_available_stock_is_accepted(shop, qty, expected_stock):
+>       shop.place("O1", "A", qty, 100)
+
+tests\test_inventory.py:69: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <bookstore.orders.Bookstore object at 0x000001AF5D08DD30>
+order_id = 'O1', sku = 'A', quantity = 5, unit_price = 100, premium = False
+coupon = False, express = False
+
+    def place(self, order_id, sku, quantity, unit_price, premium=False,
+              coupon=False, express=False):
+        if order_id in self.orders:
+            raise ValueError('duplicate order')
+        if sku not in self.stock or quantity <= 0 or unit_price <= 0:
+            raise ValueError('invalid order')
+        if quantity >= self.stock[sku]:
+>           raise ValueError('insufficient stock')
+E           ValueError: insufficient stock
+
+bookstore\orders.py:15: ValueError
+___________________ test_st09_cancel_from_shipped_rejected ____________________
+
+shop = <bookstore.orders.Bookstore object at 0x000001AF5D12DC40>
+
+    @pytest.mark.req("LC-01", "LC-04")
+    @pytest.mark.design("ST-09")
+    def test_st09_cancel_from_shipped_rejected(shop):
+        shop.place("O1", "A", 2, 1000)
+        shop.ship("O1")
+        before = snapshot(shop)
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests\test_lifecycle.py:98: Failed
+_____________________ test_sq2_place_ship_cancel_rejected _____________________
+
+shop = <bookstore.orders.Bookstore object at 0x000001AF5D08EC90>
+
+    @pytest.mark.req("LC-02", "LC-04")
+    @pytest.mark.design("SQ-2")
+    def test_sq2_place_ship_cancel_rejected(shop):
+        shop.place("O1", "A", 2, 1000)
+        shop.ship("O1")
+        before = snapshot(shop)
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests\test_lifecycle.py:156: Failed
+__________ test_premium_discount_boundaries[10000_fifteen_inclusive] __________
+
+subtotal = 10000, expected_rate = 15
+
+    @pytest.mark.req("PR-03", "PR-04")
+    @pytest.mark.design("EP-P2", "EP-P3", "EP-P5", "BV-P3", "BV-P4", "BV-P5", "BV-P6")
+    @pytest.mark.parametrize(
+        "subtotal, expected_rate",
+        [(1, 10), (5000, 10), (9999, 10), (10000, 15), (10001, 15), (12000, 15)],
+        ids=["1_ten", "5000_ten", "9999_ten", "10000_fifteen_inclusive", "10001_fifteen", "12000_fifteen"],
+    )
+    def test_premium_discount_boundaries(subtotal, expected_rate):
+>       assert discount_rate(subtotal, T, F) == expected_rate
+E       assert 10 == 15
+E        +  where 10 = discount_rate(10000, True, False)
+
+tests\test_pricing.py:60: AssertionError
+=============================== tests coverage ================================
+______________ coverage: platform win32, python 3.12.10-final-0 _______________
+
+Name                    Stmts   Miss Branch BrPart  Cover   Missing
+-------------------------------------------------------------------
+bookstore\__init__.py       0      0      0      0   100%
+bookstore\orders.py        27      0     10      0   100%
+bookstore\pricing.py       23      0     16      0   100%
+-------------------------------------------------------------------
+TOTAL                      50      0     26      0   100%
+Coverage XML written to file coverage.xml
+=========================== short test summary info ===========================
+FAILED tests/test_error_messages.py::test_invalid_call_raises_specified_exception[cancel_shipped]
+FAILED tests/test_inventory.py::test_place_exact_stock_of_one_accepted - Valu...
+FAILED tests/test_inventory.py::test_place_up_to_available_stock_is_accepted[stock5_qty5_exact]
+FAILED tests/test_lifecycle.py::test_st09_cancel_from_shipped_rejected - Fail...
+FAILED tests/test_lifecycle.py::test_sq2_place_ship_cancel_rejected - Failed:...
+FAILED tests/test_pricing.py::test_premium_discount_boundaries[10000_fifteen_inclusive]
+======================== 6 failed, 109 passed in 0.54s ========================
