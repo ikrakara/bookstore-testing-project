@@ -1,0 +1,20 @@
+[
+  {"id": "M01", "file": "bookstore/pricing.py", "line": 2, "original": "subtotal < 0", "mutated": "subtotal <= 0", "operator": "relational"},
+  {"id": "M02", "file": "bookstore/pricing.py", "line": 2, "original": "< 0", "mutated": "< -1", "operator": "constant"},
+  {"id": "M03", "file": "bookstore/pricing.py", "line": 4, "original": "subtotal >= 10000", "mutated": "subtotal > 10000", "operator": "relational"},
+  {"id": "M04", "file": "bookstore/pricing.py", "line": 4, "original": "10000", "mutated": "9999", "operator": "constant"},
+  {"id": "M05", "file": "bookstore/pricing.py", "line": 4, "original": "premium and", "mutated": "premium or", "operator": "boolean"},
+  {"id": "M06", "file": "bookstore/pricing.py", "line": 5, "original": "return 15", "mutated": "return 16", "operator": "constant"},
+  {"id": "M07", "file": "bookstore/pricing.py", "line": 7, "original": "return 10", "mutated": "return 0", "operator": "constant"},
+  {"id": "M08", "file": "bookstore/pricing.py", "line": 8, "original": "if coupon:", "mutated": "if not coupon:", "operator": "boolean"},
+  {"id": "M09", "file": "bookstore/pricing.py", "line": 14, "original": "subtotal < 0", "mutated": "subtotal <= 0", "operator": "relational"},
+  {"id": "M10", "file": "bookstore/pricing.py", "line": 16, "original": "subtotal >= 15000", "mutated": "subtotal > 15000", "operator": "relational"},
+  {"id": "M11", "file": "bookstore/pricing.py", "line": 16, "original": "15000", "mutated": "10000", "operator": "constant"},
+  {"id": "M12", "file": "bookstore/pricing.py", "line": 18, "original": "if premium:", "mutated": "if not premium:", "operator": "boolean"},
+  {"id": "M13", "file": "bookstore/pricing.py", "line": 20, "original": "if express:", "mutated": "if not express:", "operator": "boolean"},
+  {"id": "M14", "file": "bookstore/pricing.py", "line": 21, "original": "return 1500", "mutated": "return 1000", "operator": "constant"},
+  {"id": "M15", "file": "bookstore/pricing.py", "line": 26, "original": "// 100", "mutated": "/ 100", "operator": "arithmetic"},
+  {"id": "M16", "file": "bookstore/pricing.py", "line": 27, "original": "subtotal - discount", "mutated": "subtotal + discount", "operator": "arithmetic"},
+  {"id": "M17", "file": "bookstore/pricing.py", "line": 8, "original": "if coupon:", "mutated": "if coupon or premium:", "operator": "boolean"},
+  {"id": "M18", "file": "bookstore/pricing.py", "line": 6, "original": "if premium:", "mutated": "if premium or subtotal < 0:", "operator": "boolean"}
+]
