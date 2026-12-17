@@ -1,0 +1,58 @@
+[
+  {
+    "id": "M19",
+    "file": "bookstore/orders.py",
+    "line": 12,
+    "operator": "ROR",
+    "original": "quantity <= 0",
+    "mutated": "quantity < 0"
+  },
+  {
+    "id": "M20",
+    "file": "bookstore/orders.py",
+    "line": 12,
+    "operator": "ROR",
+    "original": "unit_price <= 0",
+    "mutated": "unit_price < 0"
+  },
+  {
+    "id": "M21",
+    "file": "bookstore/orders.py",
+    "line": 14,
+    "operator": "ROR",
+    "original": "quantity > self.stock[sku]",
+    "mutated": "quantity >= self.stock[sku]"
+  },
+  {
+    "id": "M22",
+    "file": "bookstore/orders.py",
+    "line": 17,
+    "operator": "AOR",
+    "original": "self.stock[sku] -= quantity",
+    "mutated": "self.stock[sku] += quantity"
+  },
+  {
+    "id": "M23",
+    "file": "bookstore/orders.py",
+    "line": 24,
+    "operator": "ROR",
+    "original": "order['status'] != 'PLACED'",
+    "mutated": "order['status'] == 'PLACED'"
+  },
+  {
+    "id": "M24",
+    "file": "bookstore/orders.py",
+    "line": 30,
+    "operator": "ROR",
+    "original": "order['status'] != 'PLACED'",
+    "mutated": "order['status'] == 'PLACED'"
+  },
+  {
+    "id": "M25",
+    "file": "bookstore/orders.py",
+    "line": 32,
+    "operator": "AOR",
+    "original": "self.stock[order['sku']] += order['quantity']",
+    "mutated": "self.stock[order['sku']] -= order['quantity']"
+  }
+]
