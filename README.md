@@ -1,6 +1,6 @@
-# Online Bookstore — testing project
+﻿# Online Bookstore â€” testing project
 
-Team: **İkranur Kara** (220316032) · **Sema Nur Yağçı** (220316067) — CSE 3238 Software Test Engineering, Dr. Öğr. Üyesi Didem Abidin
+Team: **Ä°kranur Kara** (220316032) Â· **Sema Nur YaÄŸÃ§Ä±** (220316067) â€” CSE 3238 Software Test Engineering, Dr. Ã–ÄŸr. Ãœyesi Didem Abidin
 Repository: https://github.com/ikrakara/bookstore-testing-project (private)
 
 This project evaluates and improves the reliability of the supplied Online Bookstore application (`bookstore/`). The functional requirements of the project brief were used as the test oracle; the implementation was treated as the system under test. Test designs, defect reports, coverage and mutation results, CI evidence and the flaky-test investigation are described in the final report.
@@ -43,7 +43,7 @@ Run only the supplied starter tests:
 
 ## 3. Traceability
 
-Every test carries `@pytest.mark.req(...)` (requirement IDs from `docs/requirements.md`) and `@pytest.mark.design(...)` (design items from `docs/design_*.md`). Generate the requirement ↔ design item ↔ test matrix:
+Every test carries `@pytest.mark.req(...)` (requirement IDs from `docs/requirements.md`) and `@pytest.mark.design(...)` (design items from `docs/design_*.md`). Generate the requirement â†” design item â†” test matrix:
 
     python tools/traceability.py evidence/phaseA/traceability_matrix.md
 
@@ -86,7 +86,7 @@ Each run executes the demo tests in a different, seeded order. Results: `flaky_d
 | `mutation/` | mutation tool, mutant lists, equivalence arguments, logs, diffs |
 | `flaky_demo/` | order-dependent demo before/after the repair, repeat runner, results |
 | `evidence/` | outputs of every recorded run, by phase (`phase0`, `phaseA`, `phaseB`, `phaseC`, `final`), and `troubleshooting.md` |
-| `report/` | report drafts |
+| `report/` | final report (PDF) |
 | `.github/workflows/tests.yml` | supplied CI workflow (unchanged) |
 
 ## 7. Git tags
