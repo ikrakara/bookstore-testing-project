@@ -1,0 +1,49 @@
+# evidence log
+# command   : python mutation/run_mutation.py --round 2
+# timestamp : 2026-12-17T22:48:20+03:00
+# python    : 3.12.10 (C:\Users\ikran\Desktop\bookstore_project\.venv\Scripts\python.exe)
+# platform  : Windows-11-10.0.26300-SP0
+# git branch: main
+# git commit: a1782ef
+# exit code : 0
+#----------------------------------------------------------------------
+# mutation round2 | 2026-12-17T22:47:51+03:00
+# baseline commit a1782ef85250f2a0de7649cdcf429c8d9df965c2 | python 3.12.10 | Windows-11-10.0.26300-SP0
+# mutants: 28 from mutation/mutants_pricing.json, mutation/mutants_orders.json | timeout 60s
+# baseline starter: ok (2/2 passed)
+# baseline expanded: ok (115/115 passed)
+M01   bookstore/pricing.py:2    'subtotal < 0' -> 'subtotal <= 0'  starter=survived   expanded=killed    
+M02   bookstore/pricing.py:2    '< 0' -> '< -1'  starter=survived   expanded=killed    
+M03   bookstore/pricing.py:4    'subtotal >= 10000' -> 'subtotal > 10000'  starter=survived   expanded=killed    
+M04   bookstore/pricing.py:4    '10000' -> '9999'  starter=survived   expanded=killed    
+M05   bookstore/pricing.py:4    'premium and' -> 'premium or'  starter=survived   expanded=killed    
+M06   bookstore/pricing.py:5    'return 15' -> 'return 16'  starter=survived   expanded=killed    
+M07   bookstore/pricing.py:7    'return 10' -> 'return 0'  starter=survived   expanded=killed    
+M08   bookstore/pricing.py:8    'if coupon:' -> 'if not coupon:'  starter=survived   expanded=killed    
+M09   bookstore/pricing.py:14   'subtotal < 0' -> 'subtotal <= 0'  starter=survived   expanded=killed    
+M10   bookstore/pricing.py:16   'subtotal >= 15000' -> 'subtotal > 15000'  starter=survived   expanded=killed    
+M11   bookstore/pricing.py:16   '15000' -> '10000'  starter=survived   expanded=killed    
+M12   bookstore/pricing.py:18   'if premium:' -> 'if not premium:'  starter=killed     expanded=killed    
+M13   bookstore/pricing.py:20   'if express:' -> 'if not express:'  starter=killed     expanded=killed    
+M14   bookstore/pricing.py:21   'return 1500' -> 'return 1000'  starter=survived   expanded=killed    
+M15   bookstore/pricing.py:26   '// 100' -> '/ 100'  starter=survived   expanded=killed    
+M16   bookstore/pricing.py:27   'subtotal - discount' -> 'subtotal + discount'  starter=survived   expanded=killed    
+M17   bookstore/pricing.py:8    'if coupon:' -> 'if coupon or premium:'  starter=equivalent expanded=equivalent
+M18   bookstore/pricing.py:6    'if premium:' -> 'if premium or subtotal < 0:'  starter=equivalent expanded=equivalent
+M19   bookstore/orders.py:12   'quantity <= 0' -> 'quantity < 0'  starter=survived   expanded=killed    
+M20   bookstore/orders.py:12   'unit_price <= 0' -> 'unit_price < 0'  starter=survived   expanded=killed    
+M21   bookstore/orders.py:14   'quantity > self.stock[sku]' -> 'quantity >= self.stock[sku]'  starter=survived   expanded=killed    
+M22   bookstore/orders.py:17   'self.stock[sku] -= quantity' -> 'self.stock[sku] += quantity'  starter=killed     expanded=killed    
+M23   bookstore/orders.py:24   "order['status'] != 'PLACED'" -> "order['status'] == 'PLACED'"  starter=survived   expanded=killed    
+M24   bookstore/orders.py:30   "order['status'] != 'PLACED'" -> "order['status'] == 'PLACED'"  starter=survived   expanded=killed    
+M25   bookstore/orders.py:32   "self.stock[order['sku']] += order['quantity']" -> "self.stock[order['sku']] -= order['quantity']"  starter=survived   expanded=killed    
+M26   bookstore/orders.py:12   'stock or quantity' -> 'stock and quantity'  starter=survived   expanded=killed    
+M27   bookstore/orders.py:33   "'CANCELLED'" -> "'SHIPPED'"  starter=survived   expanded=killed    
+M28   bookstore/orders.py:12   'quantity <= 0' -> 'quantity < 1'  starter=equivalent expanded=equivalent
+
+| Suite | Killed | Survived | Equivalent | Invalid | Timeout | Not applied | Score |
+|---|---|---|---|---|---|---|---|
+| starter | 3 | 22 | 3 | 0 | 0 | 0 | 3/25 = 12.0% |
+| expanded | 25 | 0 | 3 | 0 | 0 | 0 | 25/25 = 100.0% |
+
+saved: mutation/logs/round2_results.csv, round2_summary.md, round2_console.txt; diffs in mutation/diffs/

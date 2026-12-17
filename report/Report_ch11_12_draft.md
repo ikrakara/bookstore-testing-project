@@ -1,8 +1,3 @@
-<!--
-DRAFT — Chapter 11 (discussion and conclusion) and Chapter 12 (reproducibility and evidence index).
-To fill after mutation rounds and the flaky demo: every [[...]].
--->
-
 ## 11. Discussion and conclusion
 
 ### 11.1 What was achieved
@@ -13,7 +8,7 @@ To fill after mutation rounds and the flaky demo: every [[...]].
 | Traceable test suite | 2 → 115 test cases; every new test carries `req` and `design` markers (the two starter tests are mapped to SH-04 and ORD-07); no requirement and no design item without a test | Ch. 5, `evidence/phaseA/traceability_matrix.md` |
 | Defects found and corrected | 6 failing tests on the original code, 3 root causes (D1, D5, D6), 3 one-line corrections, each in its own tagged commit | Ch. 6, `docs/defects/` |
 | Coverage | statement 60.0 % → 100 %, branch 42.3 % → 100 % | Ch. 7 |
-| Mutation | 28 mutants in four operator classes; round 1: 10.7 % (starter) vs 89.3 % (expanded); the 3 survivors argued equivalent; [[round 2 score]] | Ch. 8 |
+| Mutation | 28 mutants in four operator classes; round 1: 10.7 % (starter) vs 89.3 % (expanded); the 3 survivors argued equivalent; final (round 2): 12.0 % vs **100 %** | Ch. 8 |
 | CI | supplied workflow reviewed; green → injected fault (red) → revert (green) | Ch. 9 |
 | Flaky test | order-dependent test demonstrated, diagnosed and repaired: 7/12 shuffled runs passed before, 12/12 after; final suite 10/10 in random order | Ch. 10 |
 
@@ -67,7 +62,7 @@ CI turned the suite into an automatic regression gate. Every push was tested on 
 
 ### 11.7 Conclusion
 
-Starting from two tests that executed 60 % of the statements and 42 % of the branch outcomes, the team derived 115 test cases from 28 explicit requirements, using equivalence partitioning, boundary value analysis, decision tables and a state-transition model. Run against the original code, these tests exposed three real defects: two off-by-one boundary errors and one missing state check. Each was corrected with a one-line change, documented and verified. Coverage of the final suite is 100 % for both statements and branches. The more demanding mutation analysis [[result sentence]], and the CI experiment confirmed that the suite catches a realistic regression at the first push. The project's central finding is that the tests which found the defects were not the ones that raised coverage, but the ones designed to probe the exact boundaries and states named in the specification.
+Starting from two tests that executed 60 % of the statements and 42 % of the branch outcomes, the team derived 115 test cases from 28 explicit requirements, using equivalence partitioning, boundary value analysis, decision tables and a state-transition model. Run against the original code, these tests exposed three real defects: two off-by-one boundary errors and one missing state check. Each was corrected with a one-line change, documented and verified. Coverage of the final suite is 100 % for both statements and branches. The more demanding mutation analysis killed every one of the 25 non-equivalent mutants (score 100 %, against 12.0 % for the starter suite), and the CI experiment confirmed that the suite catches a realistic regression at the first push. The project's central finding is that the tests which found the defects were not the ones that raised coverage, but the ones designed to probe the exact boundaries and states named in the specification.
 
 ---
 

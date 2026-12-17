@@ -184,26 +184,37 @@ Both arguments are recorded in `mutation/equivalent.json`, which the runner read
 
 Round 1 confirmed the prediction: M17 and M18 were the only pricing mutants that survived the expanded suite.
 
-**M28 — `quantity <= 0` → `quantity < 1` (`orders.py` line 12).** [[Sema's argument from equivalent.json, in report form.]]
+**M28 — `quantity <= 0` → `quantity < 1` (`orders.py` line 12).** Under the scope rule of `docs/requirements.md`, `quantity` is an integer; other types are out of scope. Over the integers the two conditions select exactly the same values: both are true for …, −2, −1, 0 and both are false for 1, 2, …. Every in-scope call therefore takes the same branch with the original and with the mutant, and M28 is **equivalent**. The argument depends on the scope rule: with a non-integer quantity such as 0.5 the two versions would differ (`0.5 <= 0` is false, `0.5 < 1` is true), but such inputs are outside the specified domain and are deliberately not tested (Section 1.3).
 
 No other mutant survived the expanded suite.
 
 **Why equivalent mutants matter.** An equivalent mutant cannot be killed, so leaving it in the denominator would cap the score below 100 % for reasons that have nothing to do with test quality. On the other hand, declaring a mutant equivalent without a proof would inflate the score. For this reason the runner only accepts an equivalence that comes with a written justification.
 
-### 8.6 Round 2: targeted tests
+### 8.6 Round 2
 
-[[For each non-equivalent survivor: the new design item (ID, technique, input, expected value), the test function with its req/design markers, and why the existing tests missed it. Then the round 2 score table (same mutants, re-run) and the change in score.]]
+After round 1, the three survivors M17, M18 and M28 had been argued equivalent, and **no non-equivalent survivor remained**. A targeted test was therefore not needed: a test that kills a mutant must observe a difference in behaviour, and for an equivalent mutant there is none within the specified domain.
 
-[[If no non-equivalent survivor remained after round 1, state this explicitly: "After round 1 every surviving mutant of the expanded suite was equivalent, so no targeted test was required. Round 2 was nevertheless run to confirm the classification with equivalent.json in place."]]
+Round 2 was nevertheless run, with the same 28 mutants and the same suites, after the three arguments had been recorded in `mutation/equivalent.json` (`mutation/logs/round2_*`, baseline commit `a1782ef`; `bookstore/` identical to `phaseB-fixed`). Its purpose was to confirm that the classification is reproducible and that the runner applies the equivalence file correctly.
+
+| Suite | Killed | Survived | Equivalent | Invalid | Timeout | Score |
+|---|---|---|---|---|---|---|
+| starter | 3 | 22 | 3 | 0 | 0 | 3 / (3 + 22) = **12.0 %** |
+| expanded | 25 | 0 | 3 | 0 | 0 | 25 / (25 + 0) = **100.0 %** |
+
+*Table 8.8 — Mutation scores, round 2 (final).*
+
+Every mutant received the same killed/survived result as in round 1; only the three survivors changed class from *survived* to *equivalent*. The starter score rises from 10.7 % to 12.0 % and the expanded score from 89.3 % to 100 % **only because the denominator no longer contains mutants that no test could ever kill**, not because any test changed. The 22 non-equivalent mutants that still survive the starter suite are the real measure of its weakness.
+
+**A mistake that the procedure caught.** Round 2 was first started before the pull request with the M28 argument had been merged. The runner therefore saw only two equivalence entries and reported M28 as *survived* (expanded score 25/26 = 96.2 %). Because the runner prints the baseline commit and the full classification, the discrepancy was obvious; the output was discarded (it had not been committed), the pull request was merged, and the round was repeated. The table above is from the repeated run.
 
 ### 8.7 Coverage versus mutation score
 
 | Suite | Statement coverage | Branch coverage | Mutation score |
 |---|---|---|---|
-| starter | 60.0 % | 42.3 % | [[ ]] % |
-| expanded | 100.0 % | 100.0 % | [[ ]] % |
+| starter | 60.0 % | 42.3 % | 12.0 % |
+| expanded | 100.0 % | 100.0 % | 100.0 % |
 
-*Table 8.8 — The two measures side by side, on the corrected code.*
+*Table 8.9 — The two measures side by side, on the corrected code (mutation scores from round 2).*
 
 1. **The two measures disagree because they measure different things.** Coverage counts lines and branch outcomes that were executed; the mutation score counts changes that some assertion detected. A line can be executed by a test whose assertions never depend on its result. In that case coverage counts it, but a mutant of it survives.
 2. **100 % coverage is necessary for a high mutation score, but not sufficient.** A mutant on a line that is never executed can never be killed, so the starter suite's low coverage bounds its mutation score. Conversely, the expanded suite already had 100 % coverage on the *original* code, where it still contained three real defects (Section 7.5).
