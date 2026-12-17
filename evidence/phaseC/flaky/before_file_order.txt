@@ -1,0 +1,33 @@
+# evidence log
+# command   : python -m pytest flaky_demo/before/demo_order_dependent.py -v -p no:cacheprovider
+# timestamp : 2026-12-17T23:06:28+03:00
+# python    : 3.12.10 (C:\Users\ikran\Desktop\bookstore_project\.venv\Scripts\python.exe)
+# platform  : Windows-11-10.0.26300-SP0
+# git branch: docs/report-ch10
+# git commit: 45d4f4d
+# exit code : 1
+#----------------------------------------------------------------------
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-8.4.2, pluggy-1.7.0 -- C:\Users\ikran\Desktop\bookstore_project\.venv\Scripts\python.exe
+rootdir: C:\Users\ikran\Desktop\bookstore_project
+configfile: pytest.ini
+plugins: cov-7.1.0
+collecting ... collected 2 items
+
+flaky_demo/before/demo_order_dependent.py::test_toggle_promo_state PASSED [ 50%]
+flaky_demo/before/demo_order_dependent.py::test_order_total_expects_clean_promo FAILED [100%]
+
+================================== FAILURES ===================================
+____________________ test_order_total_expects_clean_promo _____________________
+
+    def test_order_total_expects_clean_promo():
+        store = Bookstore({"B1": 5})
+        total = store.place("O1", "B1", 1, 100)
+        assert total == 1100
+>       assert SHARED_STATE["promo_active"] is False
+E       assert True is False
+
+flaky_demo\before\demo_order_dependent.py:15: AssertionError
+=========================== short test summary info ===========================
+FAILED flaky_demo/before/demo_order_dependent.py::test_order_total_expects_clean_promo
+========================= 1 failed, 1 passed in 0.07s =========================

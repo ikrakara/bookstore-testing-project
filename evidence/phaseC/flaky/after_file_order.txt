@@ -1,0 +1,20 @@
+# evidence log
+# command   : python -m pytest flaky_demo/after/demo_order_independent.py -v -p no:cacheprovider
+# timestamp : 2026-12-17T23:06:29+03:00
+# python    : 3.12.10 (C:\Users\ikran\Desktop\bookstore_project\.venv\Scripts\python.exe)
+# platform  : Windows-11-10.0.26300-SP0
+# git branch: docs/report-ch10
+# git commit: 45d4f4d
+# exit code : 0
+#----------------------------------------------------------------------
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-8.4.2, pluggy-1.7.0 -- C:\Users\ikran\Desktop\bookstore_project\.venv\Scripts\python.exe
+rootdir: C:\Users\ikran\Desktop\bookstore_project
+configfile: pytest.ini
+plugins: cov-7.1.0
+collecting ... collected 2 items
+
+flaky_demo/after/demo_order_independent.py::test_toggle_promo_state PASSED [ 50%]
+flaky_demo/after/demo_order_independent.py::test_order_total_expects_clean_promo PASSED [100%]
+
+============================== 2 passed in 0.04s ==============================
