@@ -215,7 +215,7 @@ The orders module was designed by Sema Nur Yağçı (`docs/design_orders.md`). I
 
 *Table 4.10 — Orders: equivalence partitions.*
 
-The quantity has **two** invalid classes because two different requirements reject it: ORD-03 (a quantity must be positive) and ORD-05 (it may not exceed the available stock). Treating "invalid quantity" as one class would have allowed a single test to cover both rules, and a defect in either check would then go unnoticed. For every invalid class the expected result includes **"nothing changes"**: a rejected order must leave both the stock and the order list exactly as they were (ORD-09), so every negative test also takes a snapshot of the state before the call and compares it afterwards (Section 5.2).
+The quantity has **two** invalid classes because two different requirements reject it: ORD-03 (a quantity must be positive) and ORD-05 (it may not exceed the available stock). Treating "invalid quantity" as one class would have allowed a single test to cover both rules, and a defect in either check would then go unnoticed. For every invalid class the expected result includes **"nothing changes"**: a rejected order must leave both the stock and the order list exactly as they were (ORD-06), so every negative test also takes a snapshot of the state before the call and compares it afterwards (Section 5.2).
 
 ### 4.9 Orders — boundary values
 

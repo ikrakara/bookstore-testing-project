@@ -1,9 +1,3 @@
-<!--
-DRAFT — chapters 1–3 of the final report.
-Fill in every [[...]] placeholder before conversion to DOCX.
-Figures and numbers below come from the team's own runs (evidence/phase0/, evidence/phaseC/).
--->
-
 # Systematic Testing, Defect Correction and Mutation Analysis of an Online Bookstore Application
 
 **CSE 3238 Software Test Engineering — Term Project Final Report**
@@ -142,7 +136,7 @@ The work was divided so that each file in the repository has exactly one owner. 
 
 **İkranur Kara.** I set up and administered the GitHub repository, committed the unmodified starter and recorded the baseline, and was responsible for the pricing module: its test design, its tests, the defect D1 and the pricing mutants. I ran every command whose output appears in this report on my own computer, except for my teammate's own runs (her baseline reproduction and the flaky-test repetitions), so the evidence files, coverage measurements, CI runs, mutation rounds and order-independence checks come from my runs. I reviewed and merged all pull requests, checked my teammate's designs, mutant list and flaky-test demonstration against the brief before merging, and assembled the final report. The pricing design, the test code, the helper tools and the report text were prepared with AI assistance as described in Section 2.4; I reviewed them and checked the reported results against the evidence files.
 
-**Sema Nur Yağçı.** [[Sema's paragraph.]]
+**Sema Nur Yağçı.** In Phase A I designed the inventory and lifecycle tests (equivalence classes, boundary values, the 12-cell state-transition table and diagram, and five sequences in `docs/design_orders.md`) and implemented them in `tests/test_inventory.py` and `tests/test_lifecycle.py` (35 test cases). I was responsible for defect fixing, mutation design, equivalence analysis, and the flaky-test investigation for the orders module. I fixed defects D5 and D6 in `bookstore/orders.py` on branch `feat/sema-orders` with supporting evidence (`after_fix_D5.txt`, `after_fix_D6.txt`) and tagged them (`fix-D5`, `fix-D6`). For mutation testing, I authored the orders mutation candidates M19–M28 in `mutation/mutants_orders.json` covering relational, arithmetic, boolean, and constant operators, and provided the domain-based equivalence justification for M28 in `mutation/equivalent.json`. Finally, I implemented the `flaky_demo/` before/after suites using an autouse fixture to eliminate shared-state order dependence, verified them across 12 seeded shuffle runs (7/12 → 12/12 pass), and drafted Chapter 10 of this report.
 
 Commit statistics (`git shortlog -sn --all`, before the final report commits): İkranur Kara 34 commits (28 under her full name and 6 under her GitHub user name `ikrakara`), Sema Nur Yağçı 7 commits (5 of them recorded under the spelling "Yağcı" before she corrected her Git configuration). Pull-request merge commits are counted for the person who merged them.
 
