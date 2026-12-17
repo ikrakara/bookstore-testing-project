@@ -1,0 +1,13 @@
+diff --git a/bookstore/pricing.py b/bookstore/pricing.py
+index 4dc2037..ca50d55 100644
+--- a/bookstore/pricing.py
++++ b/bookstore/pricing.py
+@@ -15,7 +15,7 @@ def shipping_fee(subtotal, premium, express):
+         raise ValueError('negative subtotal')
+     if subtotal >= 15000:
+         return 0
+-    if premium:
++    if not premium:
+         return 500
+     if express:
+         return 1500

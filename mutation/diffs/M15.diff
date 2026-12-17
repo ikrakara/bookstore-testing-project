@@ -1,0 +1,11 @@
+diff --git a/bookstore/pricing.py b/bookstore/pricing.py
+index 4dc2037..403a6eb 100644
+--- a/bookstore/pricing.py
++++ b/bookstore/pricing.py
+@@ -23,5 +23,5 @@ def shipping_fee(subtotal, premium, express):
+ 
+ 
+ def order_total(subtotal, premium, coupon, express):
+-    discount = subtotal * discount_rate(subtotal, premium, coupon) // 100
++    discount = subtotal * discount_rate(subtotal, premium, coupon) / 100
+     return subtotal - discount + shipping_fee(subtotal, premium, express)

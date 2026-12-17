@@ -1,1 +1,4 @@
-{}
+{
+  "M17": "pricing.py line 8 (`if coupon:` -> `if coupon or premium:`) is reached only when both earlier branches of discount_rate returned nothing: line 4 returns for premium with subtotal >= 10000, line 6 returns for every other premium customer. Therefore premium is always False when line 8 executes, and `coupon or premium` equals `coupon` for every input. No input can distinguish the mutant from the original.",
+  "M18": "pricing.py line 6 (`if premium:` -> `if premium or subtotal < 0:`) is reached only if line 2 did not raise ValueError, i.e. only when subtotal >= 0. Then `subtotal < 0` is always False, and `premium or subtotal < 0` equals `premium` for every input. No input can distinguish the mutant from the original."
+}

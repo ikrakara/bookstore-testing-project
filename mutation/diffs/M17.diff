@@ -1,0 +1,13 @@
+diff --git a/bookstore/pricing.py b/bookstore/pricing.py
+index 4dc2037..09c1dff 100644
+--- a/bookstore/pricing.py
++++ b/bookstore/pricing.py
+@@ -5,7 +5,7 @@ def discount_rate(subtotal, premium, coupon):
+         return 15
+     if premium:
+         return 10
+-    if coupon:
++    if coupon or premium:
+         return 5
+     return 0
+ 
