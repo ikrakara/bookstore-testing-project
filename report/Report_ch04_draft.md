@@ -1,9 +1,3 @@
-<!--
-DRAFT — Chapter 4 (test design), sections 4.1–4.6: method and pricing.
-Sections 4.7–4.9 (orders: EP/BVA, state-transition table, sequences) are written from docs/design_orders.md once Sema's design is final.
-Source of every table: docs/design_pricing.md (commit 4b86766).
--->
-
 ## 4. Test design (Phase A)
 
 ### 4.1 Method
@@ -201,4 +195,115 @@ What each group of rows would detect:
 
 *Table 4.9 — Pricing test cases derived from the design.*
 
-[[4.8 Orders — equivalence partitions and boundary values · 4.9 State-transition table and diagram · 4.10 Sequences: written from docs/design_orders.md (Sema).]]
+### 4.8 Orders — equivalence partitions
+
+The orders module was designed by Sema Nur Yağçı (`docs/design_orders.md`). Its inputs are the order ID, the SKU, the quantity, the unit price and the initial stock; the pricing flags are passed through to `order_total` and were already covered in Sections 4.2–4.6. Each input was partitioned into valid and invalid classes according to ORD-01 … ORD-09:
+
+| ID | Input | Class | Representative value | Expected result |
+|---|---|---|---|---|
+| EP-O1 | Order ID | new (unique) | `"O1"`, not yet in `orders` | accepted (if other inputs valid), state PLACED |
+| EP-O2 | Order ID | duplicate | `"O1"`, already in `orders` | `ValueError`, stock and orders unchanged |
+| EP-O3 | SKU | in inventory | `"A"` | accepted (if other inputs valid) |
+| EP-O4 | SKU | unknown | `"UNKNOWN"` | `ValueError`, nothing changes |
+| EP-O5 | Quantity | valid: 1 … stock | 3 of 5 | accepted, stock decreases by the quantity |
+| EP-O6 | Quantity | invalid: ≤ 0 | 0, −1 | `ValueError`, nothing changes |
+| EP-O7 | Quantity | invalid: > stock | 6 of 5 | `ValueError`, nothing changes |
+| EP-O8 | Unit price | valid: > 0 | 100 | accepted (if other inputs valid) |
+| EP-O9 | Unit price | invalid: ≤ 0 | 0, −1 | `ValueError`, nothing changes |
+| EP-O10 | Initial stock | zero | `{"Z": 0}` | every order of quantity ≥ 1 is rejected |
+| EP-O11 | Initial stock | positive | `{"A": 5}` | quantities 1 … 5 accepted, more than 5 rejected |
+
+*Table 4.10 — Orders: equivalence partitions.*
+
+The quantity has **two** invalid classes because two different requirements reject it: ORD-03 (a quantity must be positive) and ORD-05 (it may not exceed the available stock). Treating "invalid quantity" as one class would have allowed a single test to cover both rules, and a defect in either check would then go unnoticed. For every invalid class the expected result includes **"nothing changes"**: a rejected order must leave both the stock and the order list exactly as they were (ORD-09), so every negative test also takes a snapshot of the state before the call and compares it afterwards (Section 5.2).
+
+### 4.9 Orders — boundary values
+
+The stock condition `quantity ≤ stock` is the most important boundary of the module. It was tested with concrete pairs of stock and quantity rather than symbolic expressions such as "stock − 1", which are meaningless for a stock of 0:
+
+| ID | Initial stock | Quantity | Unit price | Expected |
+|---|---|---|---|---|
+| BV-O1 | 0 | 1 | 100 | `ValueError`, nothing changes |
+| BV-O2 | 1 | 1 | 100 | valid, stock → 0 |
+| BV-O3 | 5 | 4 | 100 | valid, stock → 1 |
+| BV-O4 | 5 | 5 | 100 | valid, stock → 0 (**exactly the available stock**) |
+| BV-O5 | 5 | 6 | 100 | `ValueError`, nothing changes |
+| BV-O6 | 5 | 1 | 100 | valid (lowest valid quantity) |
+| BV-O7 | 5 | 0 | 100 | `ValueError` |
+| BV-O8 | 5 | −1 | 100 | `ValueError` |
+| BV-O9 | 5 | 1 | 1 | valid (lowest valid price) |
+| BV-O10 | 5 | 1 | 0 | `ValueError` |
+| BV-O11 | 5 | 1 | −1 | `ValueError` |
+
+*Table 4.11 — Orders: boundary values.*
+
+BV-O3, BV-O4 and BV-O5 are the classic three-point boundary (just inside, on, just outside) around "quantity = stock". BV-O1 and BV-O2 repeat the on-point case for the smallest stocks, where an off-by-one error is easiest to miss: with stock 1, ordering the only item must be allowed. The quantity boundary at 0/1 (BV-O6, BV-O7, BV-O8) and the price boundary at 0/1 (BV-O9, BV-O10, BV-O11) follow the same pattern. BV-O2 and BV-O4 later exposed defect D5 (Chapter 6).
+
+### 4.10 Order lifecycle — state-transition table and diagram
+
+An order has three states, PLACED, SHIPPED and CANCELLED, plus the pseudo-state "none" for an order ID that does not exist yet. The events are `place` (with the same ID), `ship` and `cancel`. LC-01 … LC-05 allow only two transitions out of PLACED; every other combination must be rejected without any change. To make sure that no combination was forgotten, **every state × event cell** was turned into a test case:
+
+| ID | Current state | Event | Expected |
+|---|---|---|---|
+| ST-01 | none (unknown ID) | place (valid) | → PLACED, stock −= quantity, total stored |
+| ST-02 | none (unknown ID) | ship | `KeyError`, nothing changes |
+| ST-03 | none (unknown ID) | cancel | `KeyError`, nothing changes |
+| ST-04 | PLACED | place (same ID) | `ValueError` (duplicate), nothing changes |
+| ST-05 | PLACED | ship | → SHIPPED, stock unchanged |
+| ST-06 | PLACED | cancel | → CANCELLED, stock += quantity |
+| ST-07 | SHIPPED | place (same ID) | `ValueError`, nothing changes |
+| ST-08 | SHIPPED | ship | `ValueError`, state and stock unchanged |
+| ST-09 | SHIPPED | cancel | `ValueError`, state and stock unchanged |
+| ST-10 | CANCELLED | place (same ID) | `ValueError`, nothing changes |
+| ST-11 | CANCELLED | ship | `ValueError`, state and stock unchanged |
+| ST-12 | CANCELLED | cancel | `ValueError`, state and stock unchanged (no second restore) |
+
+*Table 4.12 — State-transition table: 4 states × 3 events = 12 cells.*
+
+![State diagram of an order](docs/state_diagram.png)
+
+*Figure 4.1 — State diagram of an order (`docs/state_diagram.png`, rendered from the Mermaid source in `docs/design_orders.md`). Only `place`, `ship` from PLACED and `cancel` from PLACED change the state; every other event leaves the order where it is and raises an exception.*
+
+A state diagram shows only the transitions that exist; the table also lists the ones that must **not** exist. Nine of the twelve cells are invalid transitions, and these are where defects hide: the original `cancel` checked only "already cancelled" (ST-12) and forgot "already shipped" (ST-09), which became defect D6. A test suite built from the diagram's arrows alone would have tested ST-01, ST-05 and ST-06 and missed it.
+
+### 4.11 Order lifecycle — sequences
+
+Single transitions cannot reveal errors that depend on the history of an order, such as restoring the stock twice. Five multi-step sequences were therefore designed, each starting from stock A = 5:
+
+| ID | Steps | Expected after each step |
+|---|---|---|
+| SQ-1 | place O1 (qty 2) → cancel O1 → cancel O1 | stock 3 → stock 5, CANCELLED → `ValueError`, stock stays 5 (restored exactly once) |
+| SQ-2 | place O1 (qty 2) → ship O1 → cancel O1 | stock 3 → SHIPPED, stock 3 → `ValueError`, state and stock unchanged |
+| SQ-3 | place O1 (qty 2) → cancel O1 → ship O1 | stock 3 → CANCELLED, stock 5 → `ValueError`, state and stock unchanged |
+| SQ-4 | place O1 (qty 2) → place O2 (qty 1) → cancel O1 | stock 3 → 2 → 4: only O1's quantity returns; O1 CANCELLED, O2 still PLACED |
+| SQ-5 | place O1 (qty 2) → ship O1 → place O2 (qty 2) | stock 3 → 3 (shipping does not change stock) → 1; O1 SHIPPED, O2 PLACED |
+
+*Table 4.13 — Transition sequences.*
+
+SQ-1 checks that a repeated cancel cannot return the same goods twice; SQ-2 is the end-to-end form of ST-09 and failed together with it on the original code; SQ-4 checks that cancelling one order does not affect another; SQ-5 checks that a shipped order keeps its stock deducted.
+
+### 4.12 Orders — expected stored totals
+
+A valid order stores the result of `order_total(quantity × unit_price, premium, coupon, express)` (ORD-08). Four expected values were calculated by hand from the pricing requirements, one per pricing rule that an order can trigger:
+
+| ID | Order | Subtotal | Rate | Discount | Shipping | Expected total |
+|---|---|---|---|---|---|---|
+| EV-O1 | qty 2 × 1,000, no flags | 2,000 | 0 % | 0 | 1,000 | 2,000 − 0 + 1,000 = **3,000** |
+| EV-O2 | qty 2 × 1,000, premium | 2,000 | 10 % | 200 | 500 | 2,000 − 200 + 500 = **2,300** |
+| EV-O3 | qty 2 × 1,000, coupon | 2,000 | 5 % | 100 | 1,000 | 2,000 − 100 + 1,000 = **2,900** |
+| EV-O4 | qty 3 × 5,000, no flags | 15,000 | 0 % | 0 | 0 | 15,000 − 0 + 0 = **15,000** |
+
+*Table 4.14 — Orders: expected stored totals (all with status PLACED).*
+
+These cases check the integration of the two modules: that `place` passes the correct subtotal and flags to `order_total` and stores the result unchanged.
+
+### 4.13 Summary of the orders test cases
+
+| Test file | Design items | Test cases |
+|---|---|---|
+| `tests/test_inventory.py` | EP-O1 … EP-O11, BV-O1 … BV-O11, EV-O1 … EV-O4 | 18 |
+| `tests/test_lifecycle.py` | ST-01 … ST-12, SQ-1 … SQ-5 | 17 |
+| `tests/test_error_messages.py` (orders part) | ST-02 … ST-04, ST-07 … ST-12, EP-O4, BV-O1, BV-O5, BV-O7, BV-O8, BV-O10, BV-O11 | 16 |
+
+*Table 4.15 — Orders test cases derived from the design. The exception-type file checks only the class of the exception; the behaviour (unchanged state) is checked in the inventory and lifecycle files.*
+
