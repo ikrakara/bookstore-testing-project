@@ -4,15 +4,15 @@ Fill in every [[...]] placeholder before conversion to DOCX.
 Figures and numbers below come from the team's own runs (evidence/phase0/, evidence/phaseC/).
 -->
 
-# Testing and Improving the Reliability of an Online Bookstore Application
+# Systematic Testing, Defect Correction and Mutation Analysis of an Online Bookstore Application
 
-**Software Testing — Term Project Final Report**
+**CSE 3238 Software Test Engineering — Term Project Final Report**
 
 | | |
 |---|---|
-| Team | İkranur Kara ([[STUDENT ID]]) · Sema Nur Yağcı ([[STUDENT ID]]) |
-| Course | [[COURSE CODE AND NAME]] |
-| Instructor | [[INSTRUCTOR]] |
+| Team | İkranur Kara (220316032) · Sema Nur Yağçı (220316067) |
+| Course | CSE 3238 Software Test Engineering |
+| Instructor | Dr. Öğr. Üyesi Didem Abidin |
 | Repository | https://github.com/ikrakara/bookstore-testing-project (private; access granted on request) |
 | Submission date | [[DATE]] |
 
@@ -121,13 +121,13 @@ Chapter 2 describes the team organisation and contribution. Chapter 3 records th
 
 ### 2.1 Team and approval
 
-The project was carried out by a team of two: **İkranur Kara** and **Sema Nur Yağcı**. Team work is subject to instructor approval (brief §1); the team composition was approved by the instructor in person on 17 December 2026.
+The project was carried out by a team of two: **İkranur Kara** and **Sema Nur Yağçı**. Team work is subject to instructor approval (brief §1); the team composition was approved by the instructor in person on 17 December 2026.
 
 ### 2.2 Division of work
 
 The work was divided so that each file in the repository has exactly one owner. This allowed both members to work in parallel on separate computers without merge conflicts.
 
-| Area | İkranur Kara | Sema Nur Yağcı |
+| Area | İkranur Kara | Sema Nur Yağçı |
 |---|---|---|
 | Repository and setup | GitHub repository, initial commit of the unmodified starter, tags, baseline evidence (Phase 0), test infrastructure (`pytest.ini`, `tools/`, `docs/requirements.md`) | Independent reproduction of the baseline on a second machine |
 | Test design (Phase A) | Pricing: EP, BVA, discount and shipping decision tables, expected-value table (`docs/design_pricing.md`) | Inventory and lifecycle: EP, BVA, state-transition table and diagram (`docs/design_orders.md`, `docs/state_diagram.png`) |
