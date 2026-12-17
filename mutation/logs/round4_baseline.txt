@@ -1,0 +1,5 @@
+# mutation round4 | 2026-12-18T00:08:01+03:00
+# baseline commit 78989363b9d585fde1b94df89fe2a38ce28557c1 | python 3.12.10 | Windows-11-10.0.26300-SP0
+# mutants: 32 from mutation/mutants_pricing.json, mutation/mutants_orders.json, mutation/mutants_round3.json | timeout 60s
+# baseline starter: ok (2/2 passed)
+# baseline expanded: ok (116/116 passed)
