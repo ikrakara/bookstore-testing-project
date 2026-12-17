@@ -1,6 +1,6 @@
 # Online Bookstore — testing project
 
-Team: **İkranur Kara** ([[STUDENT ID]]) · **Sema Nur Yağcı** ([[STUDENT ID]])
+Team: **İkranur Kara** (220316032) · **Sema Nur Yağçı** (220316067) — CSE 3238 Software Test Engineering, Dr. Öğr. Üyesi Didem Abidin
 Repository: https://github.com/ikrakara/bookstore-testing-project (private)
 
 This project evaluates and improves the reliability of the supplied Online Bookstore application (`bookstore/`). The functional requirements of the project brief were used as the test oracle; the implementation was treated as the system under test. Test designs, defect reports, coverage and mutation results, CI evidence and the flaky-test investigation are described in the final report.
