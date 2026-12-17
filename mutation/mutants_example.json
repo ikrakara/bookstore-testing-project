@@ -1,0 +1,4 @@
+[
+  {"id": "M00", "file": "bookstore/pricing.py", "line": 16,
+   "original": ">= 15000", "mutated": "> 15000", "operator": "relational"}
+]

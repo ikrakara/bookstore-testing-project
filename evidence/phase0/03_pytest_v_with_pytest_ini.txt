@@ -1,0 +1,22 @@
+# evidence log
+# command   : python -m pytest -v
+# timestamp : 2026-12-17T18:55:40+03:00
+# python    : 3.12.10 (C:\Users\ikran\Desktop\bookstore_project\.venv\Scripts\python.exe)
+# platform  : Windows-11-10.0.26300-SP0
+# git branch: main
+# git commit: 59d503c
+# exit code : 0
+#----------------------------------------------------------------------
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-8.4.2, pluggy-1.7.0 -- C:\Users\ikran\Desktop\bookstore_project\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\ikran\Desktop\bookstore_project
+configfile: pytest.ini
+testpaths: tests
+plugins: cov-7.1.0
+collecting ... collected 2 items
+
+tests/test_starter.py::test_standard_shipping PASSED                     [ 50%]
+tests/test_starter.py::test_order_reduces_stock PASSED                   [100%]
+
+============================== 2 passed in 0.01s ==============================

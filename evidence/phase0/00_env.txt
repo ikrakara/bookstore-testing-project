@@ -1,0 +1,17 @@
+# evidence log
+# command   : python -m pip freeze
+# timestamp : 2026-12-17T18:47:26+03:00
+# python    : 3.12.10 (C:\Users\ikran\Desktop\bookstore_project\.venv\Scripts\python.exe)
+# platform  : Windows-11-10.0.26300-SP0
+# git branch: main
+# git commit: 59d503c
+# exit code : 0
+#----------------------------------------------------------------------
+colorama==0.4.6
+coverage==7.18.0
+iniconfig==2.3.1
+packaging==26.4
+pluggy==1.7.0
+Pygments==2.21.0
+pytest==8.4.2
+pytest-cov==7.1.0
