@@ -267,7 +267,7 @@ These gaps are exactly the areas the Phase A designs target. Chapter 7 compares 
 
 ### 3.5 Reproduction on a second machine
 
-To check reproducibility, the second team member cloned the repository on her own computer, created a fresh virtual environment, installed the same requirements and repeated the baseline run (`evidence/phase0/sema_01_baseline_pytest_v.txt`). [[Confirm: same result, 2 passed; note her Python version from the file header.]]
+To check reproducibility, the second team member cloned the repository on her own computer, created a fresh virtual environment, installed the same requirements and repeated the baseline run (`evidence/phase0/sema_01_baseline_pytest_v.txt`, run at 19:19 on commit `89b5bf4`, tag `phase0-complete`, whose code under test is identical to `v0-original`). The result was the same: both starter tests passed (exit code 0). Her machine used **Python 3.12.2** with pytest 8.4.2, against 3.12.10 on the first member's machine; the identical result on two patch versions of Python 3.12 is a first, small piece of evidence that the tests do not depend on the exact interpreter. Sema's later evidence, including the flaky-test runs, was produced on the same 3.12.2 installation.
 
 ### 3.6 First CI runs
 
