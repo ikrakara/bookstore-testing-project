@@ -14,7 +14,6 @@ Figures and numbers below come from the team's own runs (evidence/phase0/, evide
 | Course | CSE 3238 Software Test Engineering |
 | Instructor | Dr. Öğr. Üyesi Didem Abidin |
 | Repository | https://github.com/ikrakara/bookstore-testing-project (private; access granted on request) |
-| Submission date | [[DATE]] |
 
 ---
 
@@ -139,7 +138,13 @@ The work was divided so that each file in the repository has exactly one owner. 
 
 *Table 2.1 — Ownership of work packages.*
 
-[[After the project: add one short paragraph per member stating, in their own words, what they did. Add the commit statistics, e.g. the output of `git shortlog -sn --all`, as evidence.]]
+**Contributions in the members' own words.**
+
+**İkranur Kara.** I set up and administered the GitHub repository, committed the unmodified starter and recorded the baseline, and was responsible for the pricing module: its test design, its tests, the defect D1 and the pricing mutants. I ran every command whose output appears in this report on my own computer, except for my teammate's own runs (her baseline reproduction and the flaky-test repetitions), so the evidence files, coverage measurements, CI runs, mutation rounds and order-independence checks come from my runs. I reviewed and merged all pull requests, checked my teammate's designs, mutant list and flaky-test demonstration against the brief before merging, and assembled the final report. The pricing design, the test code, the helper tools and the report text were prepared with AI assistance as described in Section 2.4; I reviewed them and checked the reported results against the evidence files.
+
+**Sema Nur Yağçı.** [[Sema's paragraph.]]
+
+Commit statistics (`git shortlog -sn --all`, before the final report commits): İkranur Kara 34 commits (28 under her full name and 6 under her GitHub user name `ikrakara`), Sema Nur Yağçı 7 commits (5 of them recorded under the spelling "Yağcı" before she corrected her Git configuration). Pull-request merge commits are counted for the person who merged them.
 
 ### 2.3 Branching model and integration workflow
 
@@ -168,7 +173,7 @@ Integration at the end of Phase A: both branches were merged into `main` through
 
 ### 2.4 Use of AI assistance
 
-[[To be completed at the end of the project. The statement must describe accurately which parts were produced with AI assistance and which parts the team produced and verified itself.]]
+We used an AI assistant (Claude, Anthropic) throughout the project, not only for planning: it drafted the test designs, the test code, the helper tools in `tools/`, `mutation/` and `flaky_demo/`, the mutant lists and much of the text of this report. Every command was run by the team on our own computers, and every result, measurement and screenshot in this report comes from those runs; no output was generated or edited by the AI. We reviewed the AI-drafted material, decided what to keep and checked every reported result against the evidence files.
 
 ---
 
