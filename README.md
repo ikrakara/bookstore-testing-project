@@ -29,7 +29,7 @@ If PowerShell refuses to run `Activate.ps1`, run `Set-ExecutionPolicy -Scope Cur
 
     python -m pytest -v
 
-Expected result on the corrected code: **115 passed**. `pytest.ini` restricts collection to `tests/`, so the flaky-test demonstration in `flaky_demo/` is never part of this run (or of CI).
+Expected result on the corrected code: **116 passed** (115 designed in Phase A plus one targeted test added in mutation round 3). `pytest.ini` restricts collection to `tests/`, so the flaky-test demonstration in `flaky_demo/` is never part of this run (or of CI).
 
 Coverage (statement and branch), exactly as required by the brief:
 
@@ -61,8 +61,9 @@ Then, on the corrected code with all tests passing:
 
     python mutation/run_mutation.py --round 1
     python mutation/run_mutation.py --round 2      # after the equivalence arguments are in mutation/equivalent.json
+    python mutation/run_mutation.py --round 4 --mutants mutation/mutants_pricing.json mutation/mutants_orders.json mutation/mutants_round3.json
 
-- Mutant definitions: `mutation/mutants_pricing.json`, `mutation/mutants_orders.json`
+- Mutant definitions: `mutation/mutants_pricing.json`, `mutation/mutants_orders.json`, `mutation/mutants_round3.json` (interface mutants M29–M32)
 - Equivalence arguments: `mutation/equivalent.json`
 - Output: `mutation/logs/round<N>_results.csv`, `round<N>_summary.md`, `round<N>_console.txt`; diffs in `mutation/diffs/`
 
