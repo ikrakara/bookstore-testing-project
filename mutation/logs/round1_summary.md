@@ -1,6 +1,6 @@
 # Mutation round1
 
-Baseline commit `0b0b5f610889fa8fb809f8e079d62bbe719319d5`, 7 mutants, timeout 60s.
+Baseline commit `f734dd9ed7fa7d9b9900b4b17e1497a9b5ee1b84`, 7 mutants, timeout 60s.
 Score = killed / (killed + non-equivalent survived) x 100; equivalent, invalid, timeout excluded.
 
 | Suite | Killed | Survived | Equivalent | Invalid | Timeout | Not applied | Score |
