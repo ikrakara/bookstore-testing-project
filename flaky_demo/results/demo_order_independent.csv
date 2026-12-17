@@ -1,13 +1,13 @@
 run,seed,order,passed,failed,failing_tests,outcome
-1,1,test_order_reduces_stock_independently > test_order_total_standard,2,0,,PASS
-2,2,test_order_reduces_stock_independently > test_order_total_standard,2,0,,PASS
-3,3,test_order_reduces_stock_independently > test_order_total_standard,2,0,,PASS
-4,4,test_order_reduces_stock_independently > test_order_total_standard,2,0,,PASS
-5,5,test_order_total_standard > test_order_reduces_stock_independently,2,0,,PASS
-6,6,test_order_reduces_stock_independently > test_order_total_standard,2,0,,PASS
-7,7,test_order_total_standard > test_order_reduces_stock_independently,2,0,,PASS
-8,8,test_order_reduces_stock_independently > test_order_total_standard,2,0,,PASS
-9,9,test_order_total_standard > test_order_reduces_stock_independently,2,0,,PASS
-10,10,test_order_reduces_stock_independently > test_order_total_standard,2,0,,PASS
-11,11,test_order_total_standard > test_order_reduces_stock_independently,2,0,,PASS
-12,12,test_order_total_standard > test_order_reduces_stock_independently,2,0,,PASS
+1,1,test_order_total_expects_clean_promo > test_toggle_promo_state,2,0,,PASS
+2,2,test_order_total_expects_clean_promo > test_toggle_promo_state,2,0,,PASS
+3,3,test_order_total_expects_clean_promo > test_toggle_promo_state,2,0,,PASS
+4,4,test_order_total_expects_clean_promo > test_toggle_promo_state,2,0,,PASS
+5,5,test_toggle_promo_state > test_order_total_expects_clean_promo,2,0,,PASS
+6,6,test_order_total_expects_clean_promo > test_toggle_promo_state,2,0,,PASS
+7,7,test_toggle_promo_state > test_order_total_expects_clean_promo,2,0,,PASS
+8,8,test_order_total_expects_clean_promo > test_toggle_promo_state,2,0,,PASS
+9,9,test_toggle_promo_state > test_order_total_expects_clean_promo,2,0,,PASS
+10,10,test_order_total_expects_clean_promo > test_toggle_promo_state,2,0,,PASS
+11,11,test_toggle_promo_state > test_order_total_expects_clean_promo,2,0,,PASS
+12,12,test_toggle_promo_state > test_order_total_expects_clean_promo,2,0,,PASS
