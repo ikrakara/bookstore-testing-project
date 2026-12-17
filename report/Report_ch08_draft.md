@@ -1,17 +1,10 @@
-<!--
-DRAFT — Chapter 8 (mutation testing).
-Written before round 1 was run: method, mutant catalogue (pricing), equivalence analysis prepared in advance.
-To fill from mutation/logs/round1_summary.md and round2_summary.md: every [[...]].
-The orders catalogue (Table 8.3) is filled once Sema's final mutants_orders.json is merged.
--->
-
 ## 8. Mutation testing
 
 Coverage (Chapter 7) shows which code the tests *execute*. Mutation testing asks the stronger question of whether the tests would *notice* if that code were wrong. A **mutant** is a copy of the program with one small, deliberate change, of the kind a developer could make by mistake. If at least one test fails on the mutant, the mutant is **killed**; if all tests still pass, it **survived**, and the change would have gone unnoticed.
 
 ### 8.1 Method
 
-**Baseline.** All mutants were applied to the corrected code of tag `phaseB-fixed` (commit `09a8f45`). The round itself ran on a later commit of `main` ([[hash from round1_baseline.txt]]); the commits in between added only documentation and evidence, and `git diff phaseB-fixed -- bookstore` is empty, so the code under test is identical. On this baseline both suites are green: the starter suite (2 tests) and the expanded suite (115 tests). Line numbers in this chapter refer to the corrected files.
+**Baseline.** All mutants were applied to the corrected code of tag `phaseB-fixed` (commit `09a8f45`). The round itself ran on a later commit of `main` (`f20ca97`); the commits in between added only documentation and evidence, and `git diff phaseB-fixed -- bookstore` is empty, so the code under test is identical. On this baseline both suites are green: the starter suite (2 tests) and the expanded suite (115 tests). Line numbers in this chapter refer to the corrected files.
 
 **One mutant at a time.** The experiment was automated with `mutation/run_mutation.py` so that every mutant is handled in exactly the same way:
 
@@ -87,32 +80,97 @@ A short trial with a single mutant (M03, Section 8.3) was made on Windows before
 
 The list covers every decision and every returned constant of the module. It deliberately includes the two boundaries of the specification (10,000 and 15,000) in both directions, the rounding operator of the total, and two mutants (M17, M18) chosen to test the team's understanding of reachability; see Section 8.5.
 
-**`orders.py`** ([[n]] mutants, M19–[[M..]]):
+**`orders.py`** (10 mutants, M19–M28, designed by Sema Nur Yağçı):
 
-[[Table 8.3b — filled from the final mutation/mutants_orders.json: ID, line, operator, original → mutated, intention.]]
+| ID | Line | Operator | Original → mutated | Intention |
+|---|---|---|---|---|
+| M19 | 12 | relational | `quantity <= 0` → `quantity < 0` | quantity 0 becomes valid |
+| M20 | 12 | relational | `unit_price <= 0` → `unit_price < 0` | price 0 becomes valid |
+| M21 | 14 | relational | `quantity > self.stock[sku]` → `quantity >= self.stock[sku]` | re-introduces defect D5 |
+| M22 | 17 | arithmetic | `self.stock[sku] -= quantity` → `self.stock[sku] += quantity` | placing an order increases stock |
+| M23 | 24 | relational | `order['status'] != 'PLACED'` → `order['status'] == 'PLACED'` | `ship` guard inverted |
+| M24 | 30 | relational | `order['status'] != 'PLACED'` → `order['status'] == 'PLACED'` | `cancel` guard inverted (cf. defect D6) |
+| M25 | 32 | arithmetic | `+= order['quantity']` → `-= order['quantity']` | cancelling removes stock instead of restoring it |
+| M26 | 12 | boolean | `stock or quantity` → `stock and quantity` | unknown SKU accepted unless quantity is also invalid |
+| M27 | 33 | constant | `'CANCELLED'` → `'SHIPPED'` | cancelled order gets the wrong state |
+| M28 | 12 | relational | `quantity <= 0` → `quantity < 1` | same boundary written differently |
+
+*Table 8.3b — Mutants of `orders.py`.*
 
 | Class | `pricing.py` | `orders.py` | Total |
 |---|---|---|---|
-| relational | 4 | [[ ]] | [[ ]] |
-| arithmetic | 2 | [[ ]] | [[ ]] |
-| boolean | 6 | [[ ]] | [[ ]] |
-| constant | 6 | [[ ]] | [[ ]] |
-| **Total** | **18** | [[ ]] | [[ ]] |
+| relational | 4 | 6 | 10 |
+| arithmetic | 2 | 2 | 4 |
+| boolean | 6 | 1 | 7 |
+| constant | 6 | 1 | 7 |
+| **Total** | **18** | **10** | **28** |
 
 *Table 8.4 — Mutants per operator class.*
 
 ### 8.4 Round 1 results
 
-[[Table 8.5 — per-mutant results copied from mutation/logs/round1_summary.md: ID · file:line · operator · original → mutated · starter result · starter killers · expanded result · expanded killers · final classification.]]
+The round was run on `main` at `f20ca97` (`mutation/logs/round1_*`, console output also in `round1_run.txt`). Both suites were green on the baseline, all 28 mutants were applied, none was invalid or timed out, and `git diff --stat -- bookstore` was empty afterwards.
+
+| ID | Operator | Starter | Expanded | Number of killing tests (expanded) | Typical killing tests (design item) |
+|---|---|---|---|---|---|
+| M01 | relational | survived | killed | 3 | `test_zero_subtotal_is_valid`, EV-1, EV-2 (BV-P2: subtotal = 0) |
+| M02 | constant | survived | killed | 3 | negative-subtotal cases with −1 for `discount_rate` (BV-P1) |
+| M03 | relational | survived | killed | **1** | `premium_discount_boundaries[10000_fifteen_inclusive]` (BV-P5) |
+| M04 | constant | survived | killed | 2 | `[9999_ten]` (BV-P4), EV-3 |
+| M05 | boolean | survived | killed | 16 | premium boundary cases, discount table, EV-O2, EV-O4 |
+| M06 | constant | survived | killed | 10 | 10,000 / 10,001 / 12,000 cases, discount-table rules D1, D2, D5, D6 … |
+| M07 | constant | survived | killed | 8 | premium cases below 10,000 (BV-P3, BV-P4), EV-O2 |
+| M08 | boolean | survived | killed | 18 | every order without coupon (inventory, lifecycle, EV) |
+| M09 | relational | survived | killed | 3 | `test_zero_subtotal_is_valid`, EV-1, EV-2 |
+| M10 | relational | survived | killed | 6 | the three 15,000 cases (BV-P8, BV-P11), EV-7, EV-O4 |
+| M11 | constant | survived | killed | 8 | the three 14,999 cases (BV-P7, BV-P11), EV-4, EV-5 … |
+| M12 | boolean | **killed** | killed | 23 | every non-premium order; starter: `test_standard_shipping` |
+| M13 | boolean | **killed** | killed | 13 | every non-express order; starter: `test_standard_shipping` |
+| M14 | constant | survived | killed | 3 | `[14999_express]`, rule S7, EV-9 |
+| M15 | arithmetic | survived | killed | 5 | floor-sensitive totals EV-3, EV-4, EV-5, EV-6, EV-10 |
+| M16 | arithmetic | survived | killed | 10 | every expected total with a non-zero discount |
+| M17 | boolean | survived | survived | 0 | — |
+| M18 | boolean | survived | survived | 0 | — |
+| M19 | relational | survived | killed | 2 | quantity = 0 (BV-O7) |
+| M20 | relational | survived | killed | 2 | unit price = 0 (BV-O10) |
+| M21 | relational | survived | killed | **2** | quantity = stock: 1 of 1, 5 of 5 (BV-O2, BV-O4) |
+| M22 | arithmetic | **killed** | killed | 13 | every check of stock after `place`; starter: `test_order_reduces_stock` |
+| M23 | relational | survived | killed | 12 | state cells of `ship` (ST-05, ST-08, ST-11), sequences |
+| M24 | relational | survived | killed | 13 | state cells of `cancel` (ST-06, ST-09, ST-12), sequences |
+| M25 | arithmetic | survived | killed | 3 | ST-06, SQ-1, SQ-4 (stock after cancel) |
+| M26 | boolean | survived | killed | 4 | unknown SKU with valid quantity (EP-O4), quantity 0 |
+| M27 | constant | survived | killed | 3 | ST-06, SQ-1, SQ-4 (status after cancel) |
+| M28 | relational | survived | survived | 0 | — |
+
+*Table 8.5 — Round 1, per mutant. The complete list of killing tests for every mutant is in `mutation/logs/round1_summary.md` and `round1_results.csv` (Appendix B).*
 
 | Suite | Killed | Survived | Equivalent | Invalid | Timeout | Score |
 |---|---|---|---|---|---|---|
-| starter | [[ ]] | [[ ]] | [[ ]] | [[ ]] | [[ ]] | [[k / (k + s)]] = [[ ]] % |
-| expanded | [[ ]] | [[ ]] | [[ ]] | [[ ]] | [[ ]] | [[k / (k + s)]] = [[ ]] % |
+| starter | 3 | 25 | 0 | 0 | 0 | 3 / (3 + 25) = **10.7 %** |
+| expanded | 25 | 3 | 0 | 0 | 0 | 25 / (25 + 3) = **89.3 %** |
 
-*Table 8.6 — Mutation scores, round 1.*
+*Table 8.6 — Mutation scores, round 1 (`equivalent.json` still empty, so every survivor counts against the score).*
 
-[[Interpretation paragraph: how many mutants the starter suite killed and why (it calls shipping_fee once with standard inputs and place once), what the expanded suite adds; which design techniques produced the killing tests (BVA kills the boundary mutants M01–M04, M09–M11, M21…; the decision tables kill the boolean mutants; EV tests kill M15/M16; the state-transition table kills M23/M24…).]]
+| Operator class | Mutants | Killed by starter | Killed by expanded |
+|---|---|---|---|
+| relational | 10 | 0 | 9 |
+| arithmetic | 4 | 1 | 4 |
+| boolean | 7 | 2 | 5 |
+| constant | 7 | 0 | 7 |
+| **Total** | **28** | **3** | **25** |
+
+*Table 8.7 — Round 1 by operator class.*
+
+**The starter suite.** Its two tests call `shipping_fee(5000, False, False)` once and place one order of 2 out of 5. They kill exactly the three mutants that change one of these two paths: M12 and M13 invert the premium and express decisions, so the standard fee of 1,000 becomes 500 or 1,500 and `test_standard_shipping` fails; M22 adds instead of subtracting the quantity, and `test_order_reduces_stock` fails. Every other mutant changes behaviour that these two calls never observe, including all ten relational mutants: the starter tests contain no value near any boundary.
+
+**The expanded suite.** Every killed mutant was killed by tests derived from a specific design technique:
+
+- **Boundary value analysis** killed all boundary mutants, and it did so with the on-point values. M03 (10,000) was killed by **one** test only, and M21 (quantity = stock) by two; both mutants re-introduce the original defects D1 and D5. M01 and M09 were killed only by subtotal = 0, M19 and M20 only by quantity and price = 0, and M02 only by −1: the −500 cases still raise an exception under `< -1` and cannot tell the difference. A boundary test one step away from the boundary would not have killed any of these mutants.
+- **Decision tables** killed the Boolean mutants of the discount and shipping logic (M05, M08) and the returned constants (M06, M07, M14), because the complete tables test every combination of conditions, including the "no flag" and "all flags" rules.
+- **The expected-value table** killed the arithmetic mutants of `order_total`: M15 (`//` → `/`) only by the floor-sensitive totals (EV-3 … EV-6, EV-10), which were designed precisely so that the discount is not a whole number.
+- **The state-transition table and sequences** killed the guards and effects of `ship` and `cancel` (M23, M24, M25, M27). M25 and M27 are killed only by tests that check the stock *and* the status after a successful cancel (ST-06, SQ-1, SQ-4).
+
+The number of killing tests in Table 8.5 is also a measure of how *robust* the detection is. Mutants killed by many tests (M08, M12) change behaviour that almost every test observes. Mutants killed by one or two tests (M03, M21, M19, M20) are detected only because a specific boundary was designed into the suite. These are exactly the places where the original defects were.
 
 ### 8.5 Survivors and equivalence
 
@@ -124,9 +182,11 @@ Two of the pricing mutants were expected to survive *any* test suite, and the re
 
 Both arguments are recorded in `mutation/equivalent.json`, which the runner reads to classify the two survivors.
 
-[[If round 1 shows these two (and only these) surviving in the expanded suite: "Round 1 confirmed the prediction: M17 and M18 were the only pricing survivors of the expanded suite." Otherwise describe what happened.]]
+Round 1 confirmed the prediction: M17 and M18 were the only pricing mutants that survived the expanded suite.
 
-[[Orders survivors: for each one, either an equivalence argument of the same kind (e.g. `quantity <= 0` → `quantity < 1`: in scope, quantities are integers, and for integers `q <= 0` and `q < 1` are the same set) or "not equivalent → round 2".]]
+**M28 — `quantity <= 0` → `quantity < 1` (`orders.py` line 12).** [[Sema's argument from equivalent.json, in report form.]]
+
+No other mutant survived the expanded suite.
 
 **Why equivalent mutants matter.** An equivalent mutant cannot be killed, so leaving it in the denominator would cap the score below 100 % for reasons that have nothing to do with test quality. On the other hand, declaring a mutant equivalent without a proof would inflate the score. For this reason the runner only accepts an equivalence that comes with a written justification.
 
@@ -143,9 +203,9 @@ Both arguments are recorded in `mutation/equivalent.json`, which the runner read
 | starter | 60.0 % | 42.3 % | [[ ]] % |
 | expanded | 100.0 % | 100.0 % | [[ ]] % |
 
-*Table 8.7 — The two measures side by side, on the corrected code.*
+*Table 8.8 — The two measures side by side, on the corrected code.*
 
 1. **The two measures disagree because they measure different things.** Coverage counts lines and branch outcomes that were executed; the mutation score counts changes that some assertion detected. A line can be executed by a test whose assertions never depend on its result. In that case coverage counts it, but a mutant of it survives.
 2. **100 % coverage is necessary for a high mutation score, but not sufficient.** A mutant on a line that is never executed can never be killed, so the starter suite's low coverage bounds its mutation score. Conversely, the expanded suite already had 100 % coverage on the *original* code, where it still contained three real defects (Section 7.5).
 3. **Boundary mutants are the clearest example.** M03 (`>=` → `>` at 10,000) is executed by every premium test, and every branch outcome around it is covered by 5,000 and 12,000. It is killed only by the test that uses exactly 10,000. The CI experiment in Section 9.4 applied exactly this change and showed the same thing in the pipeline: one failing test, coverage unchanged at 100 %.
-4. **Mutation testing has costs.** Each mutant requires two full test runs, and deciding equivalence requires reasoning about reachability that no tool did for us. With [[N]] mutants the round took about [[ ]] minutes, which is acceptable for a module of this size but grows with every mutant and every test.
+4. **Mutation testing has costs.** Each mutant requires two full test runs, and deciding equivalence requires reasoning about reachability that no tool did for us. With 28 mutants the round (56 suite runs plus the two baseline runs) took less than a minute on a laptop (started 22:38:02 according to `round1_console.txt`). That is negligible for a module of this size, but the cost grows with the product of mutants and tests.
