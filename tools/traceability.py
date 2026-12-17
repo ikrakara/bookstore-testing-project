@@ -27,7 +27,7 @@ STARTER_MAP = {
 
 def load_requirements():
     reqs = {}
-    for line in (ROOT / "docs" / "requirements.md").read_text(encoding="utf-8").splitlines():
+    for line in (ROOT / "docs" / "requirements.md").read_text(encoding="utf-8-sig").splitlines():
         m = re.match(r"\|\s*([A-Z]+-\d+)\s*\|\s*([^|]+?)\s*\|\s*(.+?)\s*\|\s*$", line)
         if m:
             reqs[m.group(1)] = (m.group(2), m.group(3))
@@ -37,7 +37,7 @@ def load_requirements():
 def load_design_items():
     items = {}
     for path in sorted((ROOT / "docs").glob("design_*.md")):
-        for line in path.read_text(encoding="utf-8").splitlines():
+        for line in path.read_text(encoding="utf-8-sig").splitlines():
             m = DESIGN_ID.match(line)
             if m:
                 items.setdefault(m.group(1), path.name)
@@ -63,7 +63,7 @@ def markers(decorators):
 def collect_tests():
     tests = []
     for path in sorted((ROOT / "tests").glob("test_*.py")):
-        tree = ast.parse(path.read_text(encoding="utf-8"))
+        tree = ast.parse(path.read_text(encoding="utf-8-sig"))
         for node in tree.body:
             funcs, cls, prefix = [], {"req": [], "design": []}, ""
             if isinstance(node, ast.FunctionDef):
