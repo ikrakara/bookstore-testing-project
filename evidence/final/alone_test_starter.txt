@@ -1,0 +1,11 @@
+# evidence log
+# command   : python -m pytest tests/test_starter.py -q -p no:cacheprovider
+# timestamp : 2026-12-18T00:12:26+03:00
+# python    : 3.12.10 (C:\Users\ikran\Desktop\bookstore_project\.venv\Scripts\python.exe)
+# platform  : Windows-11-10.0.26300-SP0
+# git branch: feat/mutation-round3
+# git commit: 7898936
+# exit code : 0
+#----------------------------------------------------------------------
+..                                                                       [100%]
+2 passed in 0.02s

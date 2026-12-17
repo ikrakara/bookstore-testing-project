@@ -1,0 +1,6 @@
+[
+  {"id": "M29", "file": "bookstore/orders.py", "line": 16, "original": "coupon, express)", "mutated": "coupon, False)", "operator": "constant"},
+  {"id": "M30", "file": "bookstore/orders.py", "line": 16, "original": "unit_price, premium,", "mutated": "unit_price, False,", "operator": "constant"},
+  {"id": "M31", "file": "bookstore/orders.py", "line": 26, "original": "'SHIPPED'", "mutated": "'CANCELLED'", "operator": "constant"},
+  {"id": "M32", "file": "bookstore/pricing.py", "line": 27, "original": "shipping_fee(subtotal,", "mutated": "shipping_fee(subtotal - discount,", "operator": "arithmetic"}
+]
