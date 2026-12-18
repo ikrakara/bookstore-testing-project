@@ -147,7 +147,7 @@ def test_sq1_double_cancel_restores_stock_once(shop):
     assert snapshot(shop) == before
 
 
-@pytest.mark.req("LC-02", "LC-04")
+@pytest.mark.req("LC-01", "LC-02", "LC-04")
 @pytest.mark.design("SQ-2")
 def test_sq2_place_ship_cancel_rejected(shop):
     shop.place("O1", "A", 2, 1000)

@@ -1,6 +1,6 @@
-﻿# Online Bookstore â€” testing project
+# Online Bookstore — testing project
 
-Team: **Ä°kranur Kara** (220316032) Â· **Sema Nur YaÄŸÃ§Ä±** (220316067) â€” CSE 3238 Software Test Engineering, Dr. Ã–ÄŸr. Ãœyesi Didem Abidin
+Team: **İkranur Kara** (220316032) · **Sema Nur Yağçı** (220316067) — CSE 3238 Software Test Engineering, Dr. Öğr. Üyesi Didem Abidin
 Repository: https://github.com/ikrakara/bookstore-testing-project (private)
 
 This project evaluates and improves the reliability of the supplied Online Bookstore application (`bookstore/`). The functional requirements of the project brief were used as the test oracle; the implementation was treated as the system under test. Test designs, defect reports, coverage and mutation results, CI evidence and the flaky-test investigation are described in the final report.
@@ -43,9 +43,11 @@ Run only the supplied starter tests:
 
 ## 3. Traceability
 
-Every test carries `@pytest.mark.req(...)` (requirement IDs from `docs/requirements.md`) and `@pytest.mark.design(...)` (design items from `docs/design_*.md`). Generate the requirement â†” design item â†” test matrix:
+Every test carries `@pytest.mark.req(...)` (requirement IDs from `docs/requirements.md`) and `@pytest.mark.design(...)` (design items from `docs/design_*.md`). Generate the requirement ↔ design item ↔ test matrix:
 
-    python tools/traceability.py evidence/phaseA/traceability_matrix.md
+    python tools/traceability.py evidence/final/traceability_matrix_final.md
+
+(`evidence/phaseA/traceability_matrix.md` is the Phase A version and should not be overwritten.)
 
 The script exits with an error and lists the gaps if a requirement or design item has no test, a test has no markers, or a marker names an unknown ID.
 
@@ -63,6 +65,8 @@ Then, on the corrected code with all tests passing:
     python mutation/run_mutation.py --round 2      # after the equivalence arguments are in mutation/equivalent.json
     python mutation/run_mutation.py --round 4 --mutants mutation/mutants_pricing.json mutation/mutants_orders.json mutation/mutants_round3.json
 
+Round 3 (32 mutants against the 115-test suite) is the round 4 command with `tests/test_integration.py` temporarily moved out of `tests/`; M29 then survives (expanded score 28/29). Re-running a round overwrites its logs in `mutation/logs/`, so use a new round number (for example `--round 14`) to keep the recorded evidence intact.
+
 - Mutant definitions: `mutation/mutants_pricing.json`, `mutation/mutants_orders.json`, `mutation/mutants_round3.json` (interface mutants M29–M32)
 - Equivalence arguments: `mutation/equivalent.json`
 - Output: `mutation/logs/round<N>_results.csv`, `round<N>_summary.md`, `round<N>_console.txt`; diffs in `mutation/diffs/`
@@ -71,8 +75,12 @@ One mutant is applied at a time, both the starter suite and the expanded suite a
 
 ## 5. Flaky-test demonstration (not part of the final suite)
 
-    python flaky_demo/run_repeats.py flaky_demo/before/demo_order_dependent.py --runs 10
-    python flaky_demo/run_repeats.py flaky_demo/after/demo_order_independent.py --runs 10
+    python flaky_demo/run_repeats.py flaky_demo/before/demo_order_dependent.py --runs 12 --seed-base 0
+    python flaky_demo/run_repeats.py flaky_demo/after/demo_order_independent.py --runs 12 --seed-base 0
+
+Order-independence check of the final suite (seeds 201–210; the recorded result is `evidence/final/final_suite_shuffle_10runs.*`, a re-run writes `flaky_demo/results/tests.*`):
+
+    python flaky_demo/run_repeats.py tests --runs 10 --seed-base 200
 
 Each run executes the demo tests in a different, seeded order. Results: `flaky_demo/results/`. Explanation: `flaky_demo/README.md`.
 
@@ -81,8 +89,8 @@ Each run executes the demo tests in a different, seeded order. Results: `flaky_d
 | Path | Content |
 |---|---|
 | `bookstore/` | application (corrected; original at tag `v0-original`) |
-| `tests/` | `test_starter.py` (unchanged) and the expanded suite: `test_pricing.py`, `test_error_messages.py`, `test_inventory.py`, `test_lifecycle.py` |
-| `docs/` | `requirements.md` (requirement IDs), `design_pricing.md`, `design_orders.md`, `state_diagram.png`, `defects/D*.md` |
+| `tests/` | `test_starter.py` (unchanged) and the expanded suite: `test_pricing.py`, `test_error_messages.py`, `test_inventory.py`, `test_lifecycle.py`, and `test_integration.py` (targeted test EV-I1, added after mutation round 3) |
+| `docs/` | `requirements.md` (requirement IDs), `design_pricing.md`, `design_orders.md`, `design_integration.md`, `state_diagram.png`, `defects/D*.md` |
 | `tools/` | `log_run.py` (runs a command and saves its output with a reproducibility header), `traceability.py` |
 | `mutation/` | mutation tool, mutant lists, equivalence arguments, logs, diffs |
 | `flaky_demo/` | order-dependent demo before/after the repair, repeat runner, results |
@@ -99,3 +107,5 @@ Each run executes the demo tests in a different, seeded order. Results: `flaky_d
 | `phaseA-complete` | designs and expanded suite merged, before any fix |
 | `fix-D1`, `fix-D5`, `fix-D6` | one commit per defect correction |
 | `phaseB-fixed` | all defects fixed, all tests passing (mutation baseline) |
+| `mutation-complete` | mutation rounds 1 and 2 recorded |
+| `final` | submitted version (116 tests, mutation rounds 3 and 4, final report) |

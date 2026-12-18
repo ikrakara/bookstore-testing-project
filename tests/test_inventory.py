@@ -41,7 +41,7 @@ def test_place_unknown_sku_rejected(shop):
     assert snapshot(shop) == before
 
 
-@pytest.mark.req("ORD-05", "ORD-06", "ORD-07")
+@pytest.mark.req("ORD-05", "ORD-06")
 @pytest.mark.design("EP-O10", "BV-O1")
 def test_place_from_zero_stock_rejected(shop):
     before = snapshot(shop)
