@@ -12,7 +12,7 @@ Source run: `evidence/phaseB/10_expanded_vs_original.txt` (JUnit: `10_expanded_v
 | F2 | `test_inventory.py::test_place_exact_stock_of_one_accepted` | ORD-05, ORD-07 | stock B = 1, `place("O1","B",1,100)` accepted, stock → 0 | `ValueError: insufficient stock` |
 | F3 | `test_inventory.py::test_place_up_to_available_stock_is_accepted[stock5_qty5_exact]` | ORD-05, ORD-07 | stock A = 5, ordering 5 accepted, stock → 0 | `ValueError: insufficient stock` |
 | F4 | `test_lifecycle.py::test_st09_cancel_from_shipped_rejected` | LC-01, LC-04 | `cancel` on a SHIPPED order raises ValueError, nothing changes | no exception (`DID NOT RAISE ValueError`) |
-| F5 | `test_lifecycle.py::test_sq2_place_ship_cancel_rejected` | LC-02, LC-04 | place → ship → cancel: the cancel raises ValueError | no exception |
+| F5 | `test_lifecycle.py::test_sq2_place_ship_cancel_rejected` | LC-01, LC-02, LC-04 | place → ship → cancel: the cancel raises ValueError | no exception |
 | F6 | `test_error_messages.py::test_invalid_call_raises_specified_exception[cancel_shipped]` | LC-01, LC-04 | ValueError | no exception |
 
 ## 2. Grouping by root cause

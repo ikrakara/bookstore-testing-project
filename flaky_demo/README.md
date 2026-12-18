@@ -5,7 +5,7 @@ This folder belongs to Phase C of the project (report, Chapter 10). It is **not*
 | Path | Content |
 |---|---|
 | `before/demo_order_dependent.py` | two tests that share module-level state; one of them fails when the other runs first (order-dependent, flaky) |
-| `after/demo_order_independent.py` | the same tests after the repair: each test builds its own state, so the order no longer matters |
+| `after/demo_order_independent.py` | the same tests after the repair: an `autouse` fixture resets the shared `SHARED_STATE` before and after every test, so the order no longer matters |
 | `run_repeats.py` | runs a test file or folder several times, each time in a different seeded order, and records every run |
 | `results/` | recorded runs: `demo_order_dependent.*` (before) and `demo_order_independent.*` (after) |
 
