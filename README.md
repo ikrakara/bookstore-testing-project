@@ -61,11 +61,11 @@ Requires a Git working copy (the tool uses `git diff` to verify that every mutan
 
 Then, on the corrected code with all tests passing:
 
-    python mutation/run_mutation.py --round 1
-    python mutation/run_mutation.py --round 2      # after the equivalence arguments are in mutation/equivalent.json
-    python mutation/run_mutation.py --round 4 --mutants mutation/mutants_pricing.json mutation/mutants_orders.json mutation/mutants_round3.json
+    python mutation/run_mutation.py --round 11 --equivalent mutation/none.json   # round 1: no equivalence file (25/28)
+    python mutation/run_mutation.py --round 12                                   # round 2: with mutation/equivalent.json (25/25)
+    python mutation/run_mutation.py --round 14 --mutants mutation/mutants_pricing.json mutation/mutants_orders.json mutation/mutants_round3.json
 
-Round 3 (32 mutants against the 115-test suite) is the round 4 command with `tests/test_integration.py` temporarily moved out of `tests/`; M29 then survives (expanded score 28/29). Re-running a round overwrites its logs in `mutation/logs/`, so use a new round number (for example `--round 14`) to keep the recorded evidence intact.
+The third command repeats round 4 (32 mutants, 116 tests). Round 3 (115 tests) is the same command with `tests/test_integration.py` temporarily moved out of `tests/`; M29 then survives (28/29). The commands use new round numbers (11, 12, 14) because re-running a round overwrites its logs in `mutation/logs/`; the recorded rounds 1–4 stay intact. `mutation/none.json` does not exist on purpose: without an equivalence file the runner treats the list as empty, as in round 1.
 
 - Mutant definitions: `mutation/mutants_pricing.json`, `mutation/mutants_orders.json`, `mutation/mutants_round3.json` (interface mutants M29–M32)
 - Equivalence arguments: `mutation/equivalent.json`
